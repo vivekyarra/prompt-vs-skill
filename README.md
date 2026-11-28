@@ -23,7 +23,9 @@ One agent (OpenCode 1.19.6), one model (MiniMax-M3.1-Flash), three stacks (React
 
 ## Video
 
-<!-- VIDEO --> Demo video: link to be added here.
+[![Handoff demo video](https://img.youtube.com/vi/DUvWRhDo1io/hqdefault.jpg)](https://youtu.be/DUvWRhDo1io)
+
+**[Watch the 3-minute demo on YouTube](https://youtu.be/DUvWRhDo1io)**. Script: [docs/video-script.md](docs/video-script.md).
 
 ---
 
