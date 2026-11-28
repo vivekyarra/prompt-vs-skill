@@ -48,23 +48,25 @@ Handoff answers that with a real experiment: **440 real agent runs, two Flagsmit
 
 ## Results
 
-We pre-registered that the Agent Skill would win. **Flagsmith picked the official prompt, in both experiments.**
+We pre-registered that the Agent Skill would win. **In the pre-registered run, Flagsmith picked the official prompt.** A full replication points the same way with a smaller gap.
 
 | `integration_verified` | Official prompt | Agent Skill | Flagsmith's verdict |
 |---|---|---|---|
 | **Primary** · 220 trials · experiment 728 | **108 of 108** (100%) | 96 of 112 (85.7%) | Control wins · >99% chance to be best · lift -14.3%, interval [-0.208, -0.078] |
-| **Replication** · 220 trials · experiment 1142 | **106 of 108** (98.1%) | 105 of 112 (93.8%) | Control wins · 95% chance to be best |
+| **Replication** · 220 trials · experiment 1142 | **106 of 108** (98.1%) | 105 of 112 (93.8%) | Same direction, smaller gap · lift -4.5%, interval [-0.097, +0.007] · inconclusive on its own |
 
 <p align="center">
 <img src="assets/flagsmith-results-728.png" alt="Flagsmith results page for experiment 728: Control is the winner, more than 99% chance to be best" width="49%">
-<img src="assets/flagsmith-results-1142.png" alt="Flagsmith results page for experiment 1142: Control is the winner, 95% chance to be best" width="49%">
+<img src="assets/flagsmith-results-1142.png" alt="Flagsmith results page for experiment 1142: control ahead, lift -4.5%, credible interval includes zero" width="49%">
 </p>
+
+**How to read it.** The decision rule was fixed before the first trial: at least 95% win probability and a credible interval that excludes zero. The primary run meets it, so the decision rests on the primary. The replication's interval includes zero, so by the same rule it is inconclusive on its own, and we report it that way ([why the gap shrank](docs/replication-gap.md)).
 
 **What the experiment found**
 
 - **One import explains most of the gap.** Ten of the skill's misses are the same thing: in React, the agent imported the browser SDK the wrong way, so the page looked right and no event left the browser. The official prompt sends the agent to the Flagsmith docs page that shows the correct import.
 - **The skill is the cheaper handoff.** It used 38% fewer tokens per trial (2.79M against 4.50M), 24% fewer turns and finished 28% faster.
-- **The fix is ready.** [Skill v2](skill/flagsmith-ab-test-v2/SKILL.md) adds the exact import for each runtime and takes the agent through the whole job with the Flagsmith CLI: create the flag, the metric and the experiment, wire the SDK, verify, read the results, ask a person, ship the winner.
+- **The fix is ready.** [Skill v2](skill/flagsmith-ab-test-v2/SKILL.md) adds the exact import for each runtime and takes the agent through the whole job with the Flagsmith CLI: create the flag, the metric and the experiment, wire the SDK, verify, read the results, ask a person, ship the winner. It is written and not yet measured as an experiment arm.
 - **Flagsmith has the findings.** Six concrete suggestions for the setup prompt and docs are filed as [Flagsmith/flagsmith#9170](https://github.com/Flagsmith/flagsmith/issues/9170).
 
 Every number, both runs and the full analysis: [RESULTS.md](RESULTS.md).
@@ -77,6 +79,8 @@ Every number, both runs and the full analysis: [RESULTS.md](RESULTS.md).
 | 440 real agent runs | [`trials` workflow runs](https://github.com/vivekyarra/prompt-vs-skill/actions/workflows/trials.yml), one job per trial, and the trial logs in [`data/`](data/) |
 | Flagsmith computed the result | The two results pages above and the saved results in [`data/flagsmith_primary_results.json`](data/flagsmith_primary_results.json) |
 | Our log matches Flagsmith's counts exactly | [RESULTS.md](RESULTS.md), cross-check section |
+| Every miss has a cause | [docs/failure-labels.md](docs/failure-labels.md): each failed trial with the diff line that shows it |
+| The judge was audited | [docs/blind-audit.md](docs/blind-audit.md), [docs/regrade.md](docs/regrade.md) and [docs/mock-vs-real.md](docs/mock-vs-real.md) |
 | The grader works | Run the command at the top of this page: one full trial, no account needed |
 
 ## See it work
@@ -164,12 +168,12 @@ Runs on Linux, macOS and WSL. To run the whole experiment from GitHub Actions ag
 ## Engineering
 
 - **Pre-registered.** The question, metrics, decision rule, sample size and stopping rule were committed before the first production trial, at the [`prereg-freeze`](https://github.com/vivekyarra/prompt-vs-skill/tree/prereg-freeze) tag. Every later edit is indexed in [EXPERIMENT.md](EXPERIMENT.md).
-- **Replicated.** The whole experiment ran twice, each run as its own Flagsmith experiment with the same fixed setup.
-- **One variable.** Same agent, model, limits, task brief, apps and grader for both handoffs.
+- **Replicated.** The whole experiment ran twice, each run as its own Flagsmith experiment with the same fixed setup. Both runs are reported, including the one that is inconclusive on its own ([docs/replication-gap.md](docs/replication-gap.md)).
+- **One variable.** Same agent, model, limits, task brief, apps and grader for both handoffs ([docs/fairness.md](docs/fairness.md)).
 - **Two sources that agree.** Flagsmith's exposure and conversion counts match our own trial log exactly, in both runs.
 - **A tested judge.** One reference app per stack passes every check, and one fixture per check fails exactly that check. The grader self-tests run in CI.
-- **An audited judge.** A blind review of 24 passing diffs confirmed 24 of 24. Regrading every saved diff with the final grader keeps the prompt ahead in both runs (primary 108/108 against 100/112, replication 106/108 against 109/112), and 46 of 47 replayed verdicts agree with real Flagsmith.
-- **Every miss explained.** All 18 graded misses of the primary run are traced to a cause in the agent's diff.
+- **An audited judge.** A blind review of 24 passing diffs confirmed 24 of 24 ([blind audit](docs/blind-audit.md)). We regraded the saved diffs with the final grader ([regrade](docs/regrade.md)): the primary gap holds (108/108 against 100/112) and the replication gap closes to within noise (106/108 against 109/112). And 46 of 47 replayed verdicts agree between the grader's local emulator and real Flagsmith ([mock vs real](docs/mock-vs-real.md)).
+- **Every miss explained.** All 18 graded misses of the primary run are traced to a cause in the agent's diff ([failure labels](docs/failure-labels.md)).
 - **Isolated credentials.** The experiment project is touched only by the runner. Agents work in a separate Flagsmith project, and a secret scan runs in CI over the full history.
 - **Reproducible.** One command runs a full trial without credentials. CI runs lint, unit tests, the grader self-tests and an end-to-end trial.
 
@@ -197,7 +201,7 @@ analysis/    trial-log analysis, Flagsmith cross-check, figures
 ops/         Flagsmith setup, results snapshot, rollover and rollout scripts
 data/        trial records and Flagsmith results for both experiments
 scripts/     grader walkthrough, preflight, secret scan, consistency checks
-docs/        architecture, Flagsmith integration, setup, grader
+docs/        architecture, Flagsmith integration, setup, grader, and the evidence reports
 EXPERIMENT.md  pre-registration        RESULTS.md  generated results
 ```
 
@@ -206,7 +210,17 @@ EXPERIMENT.md  pre-registration        RESULTS.md  generated results
 - [Architecture](docs/architecture.md)
 - [How Handoff uses Flagsmith](docs/how-handoff-uses-flagsmith.md)
 - [Setup and running the experiment](docs/setup.md)
-- [The grader](docs/grader.md)
+- [The grader](docs/grader.md) and its [design notes](docs/grader-design-notes.md)
+
+**Evidence**
+
+- [Failure labels](docs/failure-labels.md): every failed trial and its cause
+- [Blind audit](docs/blind-audit.md): 24 passing diffs reviewed with the arm hidden
+- [Regrade](docs/regrade.md): all saved diffs regraded with the final grader
+- [Emulator vs real Flagsmith](docs/mock-vs-real.md): replayed verdicts compared against the real service
+- [Replication gap](docs/replication-gap.md): why the second run's gap is smaller
+- [Fairness](docs/fairness.md): what was held equal between the two handoffs
+- [Flagsmith SDK notes](docs/flagsmith-sdk-notes.md): SDK behaviour verified during the build
 
 ## Built by
 

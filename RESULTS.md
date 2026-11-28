@@ -360,7 +360,7 @@ Local-evaluation trials in the replication: four skill-arm Node trials (`trial-4
 
 ### Why the replication gap is smaller, and the offline regrade
 
-Investigation in [docs/replication-gap.md](https://github.com/vivekyarra/prompt-vs-skill/blob/archive/full-record/docs/replication-gap.md). The drop is concentrated in React for the skill arm (11 failures in 38 trials in the primary, 2 in 27 in the replication, as graded); Node and Python are flat. The most likely explanation is sampling variation around a real but modest React import gap: the skill arm's choice of the `/isomorphic` browser import fell from 27% of React trials in the primary to 4% in the replication, with the same model, skill v1 and grader, and the failure counts differ with Fisher p values between 0.019 and 0.096 depending on the comparison. It is not established that anything changed in the setup (checked in [docs/fairness.md](docs/fairness.md); SDK versions were not pinned in either arm).
+Investigation in [docs/replication-gap.md](docs/replication-gap.md). The drop is concentrated in React for the skill arm (11 failures in 38 trials in the primary, 2 in 27 in the replication, as graded); Node and Python are flat. The most likely explanation is sampling variation around a real but modest React import gap: the skill arm's choice of the `/isomorphic` browser import fell from 27% of React trials in the primary to 4% in the replication, with the same model, skill v1 and grader, and the failure counts differ with Fisher p values between 0.019 and 0.096 depending on the comparison. It is not established that anything changed in the setup (checked in [docs/fairness.md](docs/fairness.md); SDK versions were not pinned in either arm).
 
 The grader's local Flagsmith emulator now also serves the environment document, so SDK local evaluation can be graded (the 8 trials in `data/flagged.jsonl`). A live check against real Flagsmith confirmed that Node local evaluation records exposures. All 440 saved diffs were then regraded offline with the final grader ([docs/regrade.md](docs/regrade.md)): 11 counted verdict changes, all fail to pass; no pass-to-fail change survived the counting rule. The sensitivity table is in the "Sensitivity" section above. It is a sensitivity analysis, not a new decision: the pre-registered decision is from the primary as graded.
 
@@ -379,7 +379,3 @@ On 2026-11-27 at about 11:05Z the replication experiment was completed in Flagsm
 ### The primary runner-error trial
 
 `trial-45947367007-33` (skill, react) ended in a `UnicodeDecodeError` in the runner after the agent step. Its exposure was recorded; no verdict and no event was sent. Flagsmith therefore counts it as an exposed non-conversion for the skill arm (96/112 includes it), while our own-log analysis excludes it from the denominator (96/111). The decode bug was fixed afterwards (`errors="replace"`) and did not recur in the 220 replication trials.
-
-### Supporting documents
-
-The reports this file refers to (`docs/failure-labels.md`, `docs/blind-audit.md`, `docs/regrade.md`, `docs/replication-gap.md`, `docs/fairness.md`, `docs/mock-vs-real.md`) are kept, unchanged, on the [`archive/full-record`](https://github.com/vivekyarra/prompt-vs-skill/tree/archive/full-record/docs) branch.

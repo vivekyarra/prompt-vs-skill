@@ -124,3 +124,5 @@ The method works for any devtool team that onboards AI agents and wants to know 
 4. **A pre-registered plan.** The question, the checks, the stopping rule and the analysis are written down before the first trial (`EXPERIMENT.md`).
 
 To point the grader at your product, change what the local service serves and what the checks look for.
+
+Design notes, wait timings and the documented grader changes: [grader-design-notes.md](grader-design-notes.md).
