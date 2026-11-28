@@ -89,7 +89,7 @@ Handoff runs that experiment. Flagsmith assigns each trial to the official promp
 
 ### See it work
 
-Credential-free, real output: the grader on a correct reference app and on a copy that sends the conversion on page load (`python scripts/demo_grader.py`).
+Credential-free, real output: the grader on a correct reference app and on a copy that sends the conversion on page load (`python scripts/demo_grader.py`). Run it on Linux, macOS or WSL; native Windows is not supported.
 
 ```text
 === reference node: PASS ===
