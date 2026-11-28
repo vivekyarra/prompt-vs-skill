@@ -211,6 +211,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-27 (commit of item 5) | this commit | Inserted the freeze-commit link under the title and appended this index. No existing line was edited. | clarification |
 | 2026-11-28 (submission tidy-up) | this commit | Appended this row only. The grader change history this file cites as `docs/grader.md` now lives, unchanged, in `docs/grader-design-notes.md`; `docs/grader.md` is a shorter user guide. Process notes (`docs/followup-runbook.md`, `docs/BLOCKERS.md`) are kept on the [`archive/full-record`](https://github.com/vivekyarra/prompt-vs-skill/tree/archive/full-record/docs) branch. No hypothesis, metric, rule or result changed. | documentation move |
 | 2026-11-28 (follow-up amendment) | this commit | Appended the section "Amendment: the skill v2 follow-up runs after the stop line" at the end of this file, before any follow-up trial. No existing line was edited. | amendment |
+| 2026-11-28 (follow-up stopped) | this commit | Appended the section "Record: skill v2 follow-up stopped at 10 records" at the end of this file. No existing line was edited. | record |
 
 ### Comparison with the frozen commit
 
@@ -270,3 +271,17 @@ Appended; nothing above is edited. The agreement check found one emulator limita
 ## Amendment: the skill v2 follow-up runs after the stop line (2026-11-28)
 
 Appended before any follow-up trial. The owner raised the spend cap to $40 of recorded spend for the follow-up on 2026-11-28 (UTC). The "Stop line" section named the primary and the replication; the follow-up declared above is exploratory and is run after that time. Two points of its declaration are updated, everything else stands: (1) the grader is the final grader tree `814c52706be0` (after the environment-document amendment), not the tree the primary was graded with; both follow-up arms are graded by the same tree; (2) skill v2 is the tree `274b7bef8135` (extended on 2026-11-27 after the declaration, before any follow-up trial). N = 110 records, stage `followup`, experiment 'Handoff: Skill v2', never pooled, decision rule N/A. The Production flag serves 50/50 while the follow-up runs and is returned to `prompt` afterwards (`ops/rollout_winner.py Production prompt`), which is the primary decision and not a verdict on the follow-up. Procedure: `docs/followup-runbook.md` on the `archive/full-record` branch.
+
+### Record: skill v2 follow-up stopped at 10 records (2026-11-28)
+
+Appended after the run; the declaration and the amendment above are unchanged. Exploratory, never pooled, no verdict.
+
+- **What ran:** Flagsmith experiment 1794 'Handoff: Skill v2' on `onboarding_method` (created 2026-11-28 by ops run 46188346384, 50/50, verified). One `trials` run, 46188415765: 10 trials, stage `followup`, skill tree `274b7bef8135`, grader tree `814c52706be0`, repository commit `8d3550f6bbdc`, agent OpenCode 1.19.6, model `MiniMaxAI/MiniMax-M3.1-Flash`, limits and prices as frozen.
+- **Why it stopped:** the model provider returned "Payment Required: You have exhausted your budget" during the batch. 6 of the 10 trials ended as runner errors (one before the agent started, five mid-run). `scripts/check_followup_records.py data/followup.jsonl --expect 10 --cap-usd 40` reports `FOLLOW-UP RECORDS: FAIL` (runner errors 60%, over the 5% stop limit). No further batch was dispatched. The follow-up reached 10 of its 110 records.
+- **What was graded:** 4 trials. Prompt arm: 2 of 3 passed (one Node trial failed C6). Skill v2 arm: 1 of 1 passed. Four graded trials support no conclusion about skill v2; none is drawn.
+- **Flagsmith counts (read by ops run 46191864696, as of 2026-11-28T21:30:01Z, before the experiment was ended):** exposures control 5, skill 5; `integration_verified` control 2, skill 1; `over_budget` 0 and 0. They match the records in `data/followup.jsonl` (5 per arm; passes prompt 2, skill 1). Runner-error trials count in Flagsmith as exposed non-conversions.
+- **Recorded spend:** $1.49 for the 10 records (cache-read pricing).
+- **Closed out:** experiment 1794 was completed on 2026-11-28T21:30:41Z with rollout decision `control` (ops run 46191926143); 5 fresh identities all returned `prompt`. This restores the pre-registered primary decision on the flag and is not a verdict on the follow-up.
+- **Also run, in Development only, with local assignment and no Flagsmith exposure:** a 4-trial pilot of `deepseek-ai/DeepSeek-V4.1-Flash-1017` (`trials` run 46190282074), to see whether a second model can do the task under the same agent. 4 of 4 passed (skill v1 arm 3, prompt arm 1). It is a feasibility check, not an experiment, and is not in `data/`.
+- **Status:** skill v2 remains not measured. The primary result and the replication are unaffected.
+
