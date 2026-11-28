@@ -7,9 +7,9 @@ Two ways in: reproduce one trial with no credentials, or run the whole experimen
 | Tool | Version | Used for |
 |---|---|---|
 | Python | 3.12 | runner, grader, analysis |
-| Node | 22 (22.21 or newer for grading Node apps behind the proxy) | sample apps and the grader's app runs |
-| Playwright Chromium | `playwright==1.63.0` | the grader's simulated visitors |
-| mitmproxy | current | answers `*.flagsmith.com` from the local emulator |
+| Node | 22 (22.21 or newer for grading Node apps behind the proxy) | the apps and the grader's app runs |
+| Playwright Chromium | `playwright==1.63.0` | the grader's browser visitors |
+| mitmproxy | current | answers `*.flagsmith.com` from the grader's local Flagsmith service |
 | OpenCode | 1.19.6 (`npm i -g opencode-ai@1.19.6`) | the agent, real runs only |
 | Flagsmith CLI | current | the agent and `ops/`, real runs only |
 
@@ -18,23 +18,23 @@ pip install playwright==1.63.0 mitmproxy requests flagsmith flask pytest pyyaml 
 python -m playwright install chromium
 ```
 
-Claude Code is also supported (`HANDOFF_AGENT=claude`, `npm i -g @anthropic-ai/claude-code`) but it is not the agent of this experiment.
+Claude Code is also supported (`HANDOFF_AGENT=claude`, `npm i -g @anthropic-ai/claude-code`).
 
 ## 1. Reproduce one trial without credentials
 
-No model, no Flagsmith calls. A scripted agent copies the reference integration into a sample app, and the real grader grades it.
+No model key and no Flagsmith account needed. The runner applies the reference integration to an app, and the real grader grades it.
 
 ```bash
 python -m runner --dry-run --scripted-agent-apply-reference --trial-id trial-readme-1 --out-dir out
 python -m runner --dry-run --trial-id trial-readme-2 --out-dir out2     # untouched app: fails C2
 ```
 
-The first command passes C1 to C6 and records `integration_verified` as the only event. The second leaves the app untouched, so it fails C2 (no exposure). Each run writes `trial_record.json` and `diff.patch` to its output directory. Without mitmproxy installed the grader reports `C1: mitmdump not found`.
+The first command passes C1 to C6 and records `integration_verified` as the only event. The second leaves the app untouched, so it fails C2 (no exposure). Each run writes `trial_record.json` and `diff.patch` to its output directory.
 
 Other credential-free checks:
 
 ```bash
-python scripts/demo_grader.py                 # grader on a correct vs a broken app
+python scripts/demo_grader.py                 # grader on a correct app and on a fixture
 pytest runner/tests tests analysis -q         # unit tests
 pytest grader -m grader -q                    # grader self-tests (Node, Chromium, mitmproxy)
 ruff check . && python scripts/secret_scan.py
@@ -57,7 +57,7 @@ python analysis/analyze.py --trials data/trials.jsonl \
 python analysis/crosscheck.py --flagsmith-json data/flagsmith_primary_results.json
 ```
 
-`analyze.py` also writes `assets/results.svg` and `assets/failures.svg` and appends `data/results_notes.md`. Use `--stage replication` or `--stage followup` for the other stages. Follow the stopping rule in `EXPERIMENT.md`: stop at the pre-registered count, and never because the result looks good.
+`analyze.py` also writes `assets/results.svg` and `assets/failures.svg` and appends `data/results_notes.md`. Use `--stage replication` or `--stage followup` for the other stages. Follow the stopping rule in `EXPERIMENT.md`: stop at the pre-registered count.
 
 ## Environment variables
 
@@ -75,4 +75,4 @@ Names only (`.env.example`). Values are never committed.
 | `HANDOFF_CONTEXT_LIMIT`, `HANDOFF_OUTPUT_LIMIT` | Model context and output limits |
 | `HANDOFF_MAX_TURNS`, `HANDOFF_MAX_TOKENS` | Per-trial limits enforced by the runner |
 
-The frozen values of the production run are in `EXPERIMENT.md`. A real trial records a real exposure in the experiment project, so use the Development environment unless you mean it. `--assign local` exists for pilots only and is refused when `HANDOFF_ENVIRONMENT=production`.
+The frozen values of the production run are in `EXPERIMENT.md`. A real trial records a real exposure in the experiment project, so use the Development environment unless you mean it.

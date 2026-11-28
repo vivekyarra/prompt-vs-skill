@@ -9,10 +9,10 @@ flowchart LR
   subgraph Job["GitHub Actions job = one trial"]
     R[Runner<br/>runner/] -->|"1. get_experiment_flag(trial ID)"| FS[(Flagsmith<br/>experiment project)]
     FS -->|"prompt | skill"| R
-    R -->|"2. clean workspace + sample app"| W[Workspace]
+    R -->|"2. clean workspace + app"| W[Workspace]
     W -->|"3. official prompt or skill, same brief"| A[Coding agent<br/>OpenCode + MiniMax-M3.1-Flash]
     A -->|"4. edits the app"| W
-    W -->|"5. app + simulated visitors"| G[Grader<br/>Playwright + mitmproxy]
+    W -->|"5. app + browser visitors"| G[Grader<br/>Playwright + mitmproxy]
     G -->|"C1-C6 from recorded traffic"| R
     R -->|"6. integration_verified / over_budget"| FS
     R -->|"7. trial_record.json + diff.patch"| ART[(Actions artifact)]
@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 1. **Assign.** The runner reads `onboarding_method` for the identity `trial-<run_id>-<index>`. The read records the exposure.
-2. **Prepare.** The runner copies a randomly chosen sample app (React, Node or Python) into a clean workspace and cleans up the trial's sandbox flag afterwards.
+2. **Prepare.** The runner copies a randomly chosen app (React, Node or Python) into a clean workspace and cleans up the trial's sandbox flag afterwards.
 3. **Hand off.** Variant A gets the official prompt unedited. Variant B gets the Agent Skill installed in the agent's skill folder plus one neutral trigger line. Both get the same task brief.
 4. **Run.** The agent works headless with fixed limits (220 turns, 12M tokens, 30 minutes) and sandbox credentials only.
 5. **Grade.** The grader runs the app behind an intercepting proxy, drives it with Chromium and checks C1 to C6 from the recorded Flagsmith traffic (see [grader.md](grader.md)).
@@ -42,9 +42,9 @@ trials.yml (artifacts: trial record + diff per trial)
 
 | Component | Language | Purpose |
 |---|---|---|
-| `apps/` | React (Vite), Node (Express), Python (Flask) | Sample apps the agents modify, plus reference and broken copies for grader self-tests |
+| `apps/` | React (Vite), Node (Express), Python (Flask) | The apps the agents modify, plus reference integrations and one fixture per check for the grader self-tests |
 | `grader/` | Python (Playwright + mitmproxy) | Runs an app, records Flagsmith traffic, evaluates checks |
-| `skill/` | Markdown | Variant B Agent Skill (v1 frozen, v2 written after the primary results) |
+| `skill/` | Markdown | Variant B Agent Skill (v1 measured, v2 with the fix from the failure analysis) |
 | `prompt/` | Markdown | Variant A official prompt, stored unmodified |
 | `brief/` | Markdown | The task brief given identically to both variants |
 | `runner/` | Python | Orchestrates one trial end to end |
