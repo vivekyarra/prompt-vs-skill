@@ -157,6 +157,12 @@ def section(run: dict, seed: int) -> list[str]:
             f"({', '.join(f'{ARM_LABEL[a]} {e[a]}' for a in arms)}) " + ("and were re-run as declared in `EXPERIMENT.md`" if run.get("rerun", True) else "and, as declared for this run, were not re-run") + "; their records are in the same "
             "file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: "
             + ", ".join(f"{ARM_LABEL[a]} {full[a][0]}/{full[a][1]} ({pct(full[a][0] / full[a][1])})" for a in arms) + ".")
+    medtok = {a: _mmp([tokens(r) for r in by[a]])["median"] for a in arms if by[a]}
+    if "prompt" in medtok:
+        cheaper = [f"{ARM_LABEL[a]} {100 * (1 - medtok[a] / medtok['prompt']):.0f}% fewer" for a in arms if a != "prompt" and medtok[a] < medtok["prompt"]]
+        ob = ", ".join(f"{ARM_LABEL[a]} {sum(1 for r in by[a] if r.get('over_budget'))}" for a in arms)
+        out.append("- Cost: median tokens per trial against the prompt arm: " + (", ".join(cheaper) if cheaper else "no skill arm used fewer")
+                   + f". Guardrail `over_budget` fired in: {ob} trials.")
     for note in run.get("notes", []):
         out.append(f"- {note}")
     out.append("")
