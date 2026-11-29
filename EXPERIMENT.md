@@ -216,6 +216,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (three-arm run) | this commit | Appended the section "Amendment: Run C, an exploratory three-arm run on DeepSeek" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 | 2026-11-29 (Run A not run; Run D declared) | this commit | Appended "Record: Run A was not run" and "Amendment: Run D, a second block of the three-arm run" at the end of this file, before any Run D trial. No existing line was edited. | record and amendment |
 | 2026-11-29 (Runs E to I declared) | this commit | Appended "Amendment: Runs E to I, five further blocks of the three-arm run" at the end of this file, before any trial of those runs. No existing line was edited. | amendment |
+| 2026-11-29 (Run J declared) | this commit | Appended "Amendment: Run J, a three-arm run on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -334,4 +335,18 @@ Appended before any trial of Run D. Same design as Run C in every respect (arms,
 Appended before any trial of Runs E to I. Same design as Runs C and D in every respect (arms, model, agent, brief, apps, limits, grader tree, flag, Flagsmith experiment 2104, code branch); each block has its own token grant and N = 42 records, so the three-arm run has a target of 294 records in total, about 98 per arm. A block stops early only if its token grant runs out, and is then reported with the number it reached.
 
 What was known when this was decided: the first three Run C records (all in the `skill_v1` arm, all passed) and Flagsmith's exposure counts for 8 identities (control 3, skill_v1 4, skill_v2 1). No comparison between arms was available. The reason for the larger size is that more token grants became available, not any result. Exploratory, never pooled with the primary or the replication, no verdict.
+
+## Amendment: Run J, a three-arm run on MiniMax M2.7, the same model family as the primary (2026-11-29)
+
+Appended before any trial of Run J. Exploratory, never pooled with any other run, and it cannot change the pre-registered result.
+
+- **Why:** the skill v2 follow-up on the primary model (MiniMax M3.1 Flash) stopped at 10 records and Run A was not run, because no working access to that model remained. Run J asks the same question on the nearest model we can reach, `MiniMaxAI/MiniMax-M2.7` through Dahl (`https://inference.dahl.global/v1`). It is a different model from the primary, so it does not complete the stopped follow-up; it is a separate same-family run and is reported as that.
+- **Arms:** `prompt` (control), `skill_v1` (`skill/flagsmith-ab-test`), `skill_v2` (`skill/flagsmith-ab-test-v2`), one third each, assigned by Flagsmith.
+- **Flagsmith:** its own flag `onboarding_method_three_arm_minimax` and its own experiment 'Handoff three arm MiniMax M2.7' in the Development environment. `onboarding_method` and `onboarding_method_three_arm` are not touched.
+- **Everything else** (agent, brief, apps, limits, grader tree, metrics, code branch `feat/three-arm`, stage `threearm`) is the same as Run C.
+- **Size:** N = 330 records, about 110 per arm, in five blocks of 66, each block on its own token grant. Runner errors are included. A block stops early only if its token grant runs out or at 10:30 UTC on 2026-11-29, and is then reported with the number it reached.
+- **Records:** `data/three_arm_minimax.jsonl`.
+- **Comparisons reported:** each skill arm against the prompt arm, and skill v2 against skill v1, with intervals. No verdict.
+
+What was known when this was decided: a pilot of 4 trials with local assignment on this model (trials run 46235008406), of which three records had been read: one skill-arm trial passed and two prompt-arm trials failed, each in about two minutes with no runner error. Pilot records are not part of Run J.
 
