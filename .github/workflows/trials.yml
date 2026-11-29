@@ -53,11 +53,24 @@ on:
           - primary
           - replication
           - followup
+          - threearm
           - rollout
       skill_dir:
         description: "Skill folder installed for the skill arm (repo-relative)"
         required: false
         default: "skill/flagsmith-ab-test"
+      key_secret:
+        description: "Optional: name of another secret holding the model API key (default: the environment's model key)"
+        required: false
+        default: ""
+      base_url:
+        description: "Optional: model API base URL (default: the environment's NEBIUS_BASE_URL)"
+        required: false
+        default: ""
+      feature:
+        description: "Optional: experiment flag name (default: onboarding_method)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -125,8 +138,9 @@ jobs:
       HANDOFF_MODEL: ${{ inputs.model || vars.HANDOFF_MODEL || secrets.HANDOFF_MODEL }}
       HANDOFF_AGENT: ${{ vars.HANDOFF_AGENT || 'opencode' }}
       # The Nebius key may be stored under the secret name ANTHROPIC_API_KEY.
-      NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY || secrets.ANTHROPIC_API_KEY }}
-      NEBIUS_BASE_URL: ${{ vars.NEBIUS_BASE_URL }}
+      NEBIUS_API_KEY: ${{ (inputs.key_secret != '' && secrets[inputs.key_secret]) || secrets.NEBIUS_API_KEY || secrets.ANTHROPIC_API_KEY }}
+      NEBIUS_BASE_URL: ${{ inputs.base_url || vars.NEBIUS_BASE_URL }}
+      HANDOFF_FEATURE: ${{ inputs.feature }}
       HANDOFF_PRICE_IN_PER_M: ${{ inputs.price_in || vars.HANDOFF_PRICE_IN_PER_M }}
       HANDOFF_PRICE_OUT_PER_M: ${{ inputs.price_out || vars.HANDOFF_PRICE_OUT_PER_M }}
       HANDOFF_CONTEXT_LIMIT: ${{ vars.HANDOFF_CONTEXT_LIMIT }}

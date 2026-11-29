@@ -27,7 +27,7 @@ def test_trials_workflow_shape():
     assert inputs["environment"]["options"] == ["development", "production"]
     assert inputs["assign"]["options"] == ["flagsmith", "local", "rollout"]
     assert inputs["stage"]["default"] == "primary"
-    assert inputs["stage"]["options"] == ["primary", "replication", "followup", "rollout"]
+    assert inputs["stage"]["options"] == ["primary", "replication", "followup", "threearm", "rollout"]
     assert d["jobs"]["trial"]["env"]["HANDOFF_STAGE"] == "${{ inputs.stage }}"
     assert inputs["skill_dir"]["default"] == "skill/flagsmith-ab-test"
     assert d["jobs"]["trial"]["env"]["HANDOFF_SKILL_DIR"] == "${{ inputs.skill_dir }}"

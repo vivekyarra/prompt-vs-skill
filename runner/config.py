@@ -15,7 +15,11 @@ FLAG_NAME_PREFIX = "join_button_"
 EVENT_NAME = "join_clicked"
 CONTROL_VALUE = "Join"
 VARIATION_VALUE = "Join free"
-EXPERIMENT_FEATURE = "onboarding_method"  # flag in the experiment project (spec section 14)
+# Flag in the experiment project (spec section 14). HANDOFF_FEATURE selects another flag for a separately
+# declared run (for example the three-arm run); the default is the flag of the primary experiment.
+EXPERIMENT_FEATURE = (os.environ.get("HANDOFF_FEATURE") or "").strip() or "onboarding_method"
+# Three-arm runs: the flag value names the arm, and each skill arm installs its own skill folder.
+ARM_SKILL_DIRS = {"skill_v1": "skill/flagsmith-ab-test", "skill_v2": "skill/flagsmith-ab-test-v2"}
 
 EVENT_VERIFIED = "integration_verified"
 EVENT_OVER_BUDGET = "over_budget"
@@ -72,7 +76,7 @@ class Limits:
         )
 
 
-STAGES = ("primary", "replication", "rollout", "followup")
+STAGES = ("primary", "replication", "rollout", "followup", "threearm")
 
 
 def resolve_stage(env, assignment: str = "flagsmith") -> str:

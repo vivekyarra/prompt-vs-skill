@@ -27,12 +27,12 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Protocol
 
-from runner.config import EXPERIMENT_FEATURE, EXPERIMENT_KEY_ENV, VARIANTS
+from runner.config import ARM_SKILL_DIRS, EXPERIMENT_FEATURE, EXPERIMENT_KEY_ENV, VARIANTS
 
 
 @dataclass
 class ExposureResult:
-    variant: str  # "prompt" | "skill"
+    variant: str  # "prompt" | "skill", or an arm name of a three-arm run ("skill_v1" | "skill_v2")
     in_experiment: bool
     raw_value: str | None = None
     raw_variant: str | None = None
@@ -51,7 +51,7 @@ class FlagsmithClient(Protocol):
 
 def resolve_variant(value, variant) -> str | None:
     for cand in (value, variant):
-        if isinstance(cand, str) and cand.strip().lower() in VARIANTS:
+        if isinstance(cand, str) and (cand.strip().lower() in VARIANTS or cand.strip().lower() in ARM_SKILL_DIRS):
             return cand.strip().lower()
     return None
 
