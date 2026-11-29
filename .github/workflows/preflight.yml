@@ -10,7 +10,7 @@ on:
         type: choice
         options: [development, production]
       key_secret:
-        description: "Optional: name of another secret holding the model API key (default: the environment's NEBIUS_API_KEY)"
+        description: "Optional: name of another secret holding the model API key (default: the environment's model key)"
         required: false
         default: ""
       base_url:
