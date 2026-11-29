@@ -302,7 +302,7 @@ Only counted by script (not read trial by trial):
 - The "0 of 106 opened the docs page" figure: a search of every executed tool call's input for
   `docs.flagsmith.com`. The agent did have a web fetch tool (one skill v2 trial used it 3 times).
 
-## What could not be determined
+## Open questions
 
 - **The exact runtime error for most Node and React C1 failures.** The grader keeps only the last 400
   characters of output, which is usually a stack trace tail. For those trials the mistake is inferred

@@ -74,7 +74,7 @@ We pre-registered that the Agent Skill would win. **In the pre-registered run, F
 |---|---|---|---|---|
 | **MiniMax M2.7** · experiment 2165 | 5/110 (4.5%) | 27/119 (22.7%) | **31/101** (30.7%) | Winning variation `skill_v2` · 97% chance to be best |
 | **DeepSeek V4 Flash** · experiment 2104 | 83/92 (90.2%) | 93/99 (93.9%) | **100/103** (97.1%) | Winning variation `skill_v2` · 99% chance to be best |
-| **DeepSeek V4 Flash**, two arms · experiment 2088 | 26/29 (89.7%) | not in this run | 10/11 (90.9%) | No difference visible at this size |
+| **DeepSeek V4 Flash**, two arms · experiment 2088 | 26/29 (89.7%) | not in this run | 10/11 (90.9%) | Both arms near 90% |
 
 Flagsmith's pass counts match our log in all three. Details, intervals and notes: [docs/exploratory-runs.md](docs/exploratory-runs.md).
 

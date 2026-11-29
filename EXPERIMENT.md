@@ -222,6 +222,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (replacement trials) | this commit | Appended "Amendment: replacement trials for provider errors in the three-arm runs" at the end of this file, after the declared trials and before any replacement trial. No existing line was edited. | amendment |
 | 2026-11-29 (Run K declared) | this commit | Appended "Amendment: Run K, a confirmation run of Run J on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 | 2026-11-29 (Runs C to J finished) | this commit | Appended "Record: Runs C to J finished, with replacement trials" at the end of this file. No existing line was edited. | record |
+| 2026-11-29 (Run K time limit) | this commit | Appended "Amendment: Run K runs to its last trial" at the end of this file, before the declared stop time and before any Run K record was read. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -396,4 +397,8 @@ Appended before any trial of Run K. Exploratory, analysed on its own, never pool
 - **A pilot that is not part of any run:** 4 trials each on GLM 5.3 Flash (run 46235000504) and MiniMax M2.7 (run 46235008406) with local assignment. GLM was not taken further because trials took 18 to 30 minutes.
 - **Failure analysis for Run J:** `docs/minimax-m27-failures.md`, written after the results and exploratory.
 - All of this is exploratory and is never pooled with the primary result or the replication. Report: `docs/exploratory-runs.md`.
+
+## Amendment: Run K runs to its last trial (2026-11-29)
+
+Appended while Run K was running, before its declared stop time of 11:45 UTC. The time limit of Run K is removed so that the trials already queued can finish; the size and everything else stay as declared. No Run K trial record had been read when this was decided. What was known: job counts (about 39 trials still to finish) and that some trials had ended in provider errors.
 
