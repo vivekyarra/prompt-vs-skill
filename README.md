@@ -70,15 +70,16 @@ We pre-registered that the Agent Skill would win. **In the pre-registered run, F
 <img src="assets/flagsmith-results-1142.png" alt="Flagsmith results page for experiment 1142: control ahead, lift -4.5%, credible interval includes zero" width="49%">
 </p>
 
-**Three more Flagsmith experiments on other models** (exploratory, declared in `EXPERIMENT.md` before their trials, completed trials shown):
+**Four more Flagsmith experiments on other models** (exploratory, declared in `EXPERIMENT.md` before their trials, completed trials shown):
 
 | `integration_verified` | Official prompt | Skill v1 | Skill v2 | Flagsmith's verdict |
 |---|---|---|---|---|
 | **MiniMax M2.7** · experiment 2165 | 5/110 (4.5%) | 27/119 (22.7%) | **31/101** (30.7%) | Winning variation `skill_v2` · 97% chance to be best |
+| **MiniMax M2.7, confirmation run** · experiment 2736 | 4/66 (6.1%) | 20/91 (22.0%) | **29/83** (34.9%) | Confirmed: both skills beat the prompt, intervals exclude zero |
 | **DeepSeek V4 Flash** · experiment 2104 | 83/92 (90.2%) | 93/99 (93.9%) | **100/103** (97.1%) | Winning variation `skill_v2` · 99% chance to be best |
 | **DeepSeek V4 Flash**, two arms · experiment 2088 | 26/29 (89.7%) | not in this run | 10/11 (90.9%) | Both arms near 90% |
 
-Flagsmith's pass counts match our log in all three. Details, intervals and notes: [docs/exploratory-runs.md](docs/exploratory-runs.md).
+Flagsmith's pass counts match our log in all four. Details, intervals and notes: [docs/exploratory-runs.md](docs/exploratory-runs.md).
 
 **How to read it.** The decision rule was fixed before the first trial: at least 95% win probability and a credible interval that excludes zero. The primary run meets it, so the decision rests on the primary. The replication's interval includes zero, so by the same rule it is inconclusive on its own, and we report it that way ([why the gap shrank](docs/replication-gap.md)).
 
@@ -86,7 +87,7 @@ Flagsmith's pass counts match our log in all three. Details, intervals and notes
 
 - **One import explains most of the gap.** Ten of the skill's misses are the same thing: in React, the agent imported the browser SDK the wrong way, so the page looked right and no event left the browser. The official prompt sends the agent to the Flagsmith docs page that shows the correct import.
 - **The skill is the cheaper handoff.** It used 38% fewer tokens per trial (2.79M against 4.50M), 24% fewer turns and finished 28% faster.
-- **The fix is ready.** [Skill v2](skill/flagsmith-ab-test-v2/SKILL.md) adds the exact import for each runtime and takes the agent through the whole job with the Flagsmith CLI: create the flag, the metric and the experiment, wire the SDK, verify, read the results, ask a person, ship the winner. It then ran as an arm in three more Flagsmith experiments, where it leads skill v1 on both models (table above).
+- **The fix is ready.** [Skill v2](skill/flagsmith-ab-test-v2/SKILL.md) adds the exact import for each runtime and takes the agent through the whole job with the Flagsmith CLI: create the flag, the metric and the experiment, wire the SDK, verify, read the results, ask a person, ship the winner. It then ran as an arm in four more Flagsmith experiments, where it leads skill v1 on both models (table above).
 - **Flagsmith has the findings.** Six concrete suggestions for the setup prompt and docs are filed as [Flagsmith/flagsmith#9170](https://github.com/Flagsmith/flagsmith/issues/9170).
 
 Every number, both runs and the full analysis: [RESULTS.md](RESULTS.md).
