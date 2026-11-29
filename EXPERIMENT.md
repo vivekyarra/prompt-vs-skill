@@ -219,6 +219,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Run J declared) | this commit | Appended "Amendment: Run J, a three-arm run on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 | 2026-11-29 (Run J time limit) | this commit | Appended "Amendment: Run J time limit moved to 13:00 UTC" at the end of this file, while Run J was running and before any of its records was read. No existing line was edited. | amendment |
 | 2026-11-29 (Run B finished) | this commit | Appended "Record: Run B finished" at the end of this file. No existing line was edited. | record |
+| 2026-11-29 (replacement trials) | this commit | Appended "Amendment: replacement trials for provider errors in the three-arm runs" at the end of this file, after the declared trials and before any replacement trial. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -364,4 +365,13 @@ Run B (prompt against skill v2 on DeepSeek V4 Flash, Flagsmith experiment 2088, 
 - Sample ratio: 29 to 11 against a 50/50 flag (chi-square 8.10, p = 0.0044). This is a sample ratio mismatch and is reported with the run. We did not find its cause.
 - Experiment 2088 was completed with rollout decision control at 2026-11-29T08:33:19Z (ops run 46243118536); five fresh identities then all received `prompt`.
 - Exploratory, no verdict, never pooled.
+
+## Amendment: replacement trials for provider errors in the three-arm runs (2026-11-29)
+
+Appended after the declared trials of Runs C to J had finished and their records had been read, and before any replacement trial.
+
+- **What happened:** 28 of the 294 DeepSeek records and 12 of the 330 MiniMax M2.7 records are runner errors caused by the model provider (Dahl): "all hosts are at capacity" (13), "too many parallel requests for this API key" (7), and reply streams that ended mid-task (20). In these trials the agent did not get to finish, so they carry no information about the handoff.
+- **Change:** each such record is replaced by one new trial in the same Flagsmith experiment (28 on DeepSeek in experiment 2104, 12 on MiniMax M2.7 in experiment 2165), with the same configuration and a fresh Flagsmith assignment. A replacement that again ends in a provider error is replaced once more, until 11:15 UTC on 2026-11-29. The results tables report completed trials; the provider-error records stay in the data files and are counted in a note.
+- **Limits of this change:** it was decided after the results were known, so it is a deviation from "runner errors are included", and both views are reported. Flagsmith counted the provider-error trials as exposures without a conversion, so Flagsmith's totals are larger than the completed-trial tables by exactly those records. Replacement arms are assigned by Flagsmith, not matched to the arm of the lost trial.
+- **Known when decided:** completed trials on DeepSeek: prompt 77 of 84, skill v1 81 of 87, skill v2 92 of 95. On MiniMax M2.7: prompt 4 of 106, skill v1 27 of 117, skill v2 31 of 95.
 
