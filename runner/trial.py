@@ -15,6 +15,7 @@ from runner import agent as agent_mod
 from runner import agents as agents_mod
 from runner import grader_step, workspace
 from runner.config import (
+    ARM_SKILL_DIRS,
     DEFAULT_MODEL,
     EXPERIMENT_KEY_ENV,
     REPO_ROOT,
@@ -175,7 +176,14 @@ def run_trial(
                 if attempt == 2:
                     raise
                 sleep(2 * (attempt + 1))
-        variant = rec["variant"] = exposure.variant
+        # A three-arm run names the arm in the flag value; each skill arm installs its own skill folder.
+        if exposure.variant in ARM_SKILL_DIRS:
+            rec["arm"] = exposure.variant  # only three-arm records carry this field
+            rec["skill_dir"] = ARM_SKILL_DIRS[exposure.variant]
+            skill_dir = REPO_ROOT / rec["skill_dir"]
+            variant = rec["variant"] = "skill"
+        else:
+            variant = rec["variant"] = exposure.variant
 
         # Steps 3-4: workspace and variant delivery.
         prompt_path = prompt_path or REPO_ROOT / "prompt" / "OFFICIAL_PROMPT.md"

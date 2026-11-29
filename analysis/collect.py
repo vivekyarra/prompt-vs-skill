@@ -60,6 +60,7 @@ def is_experiment(rec: dict) -> bool:
 STAGE_FILES = {
     "replication": "replication.jsonl",
     "followup": "followup.jsonl",
+    "threearm": "three_arm.jsonl",
     "rollout": "rollout.jsonl",
 }
 
