@@ -214,6 +214,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-28 (follow-up stopped) | this commit | Appended the section "Record: skill v2 follow-up stopped at 10 records" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (second follow-up run and second-model run) | this commit | Appended the section "Amendment: skill v2 follow-up, second run, and an exploratory second-model run" at the end of this file, before any trial of either run. No existing line was edited. | amendment |
 | 2026-11-29 (three-arm run) | this commit | Appended the section "Amendment: Run C, an exploratory three-arm run on DeepSeek" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Run A not run; Run D declared) | this commit | Appended "Record: Run A was not run" and "Amendment: Run D, a second block of the three-arm run" at the end of this file, before any Run D trial. No existing line was edited. | record and amendment |
 
 ### Comparison with the frozen commit
 
@@ -318,4 +319,12 @@ Appended before any trial of Run C. Exploratory, never pooled with any other run
 - **Code:** three-arm support is on the branch `feat/three-arm` (pull request 37); trials are dispatched from that branch, and `repo_sha` in each record names the commit. Two-arm behaviour is unchanged.
 - **Size:** N = 42 records in total (about 14 per arm), stage `threearm`, runner errors included. The size is set by the token grant available (about 2 million tokens per trial). If the grant runs out first, the run stops and is reported with the number it reached.
 - **Reporting:** counts and intervals per arm, prompt against each skill arm, and skill v1 against skill v2 from our own log. With about 14 trials per arm this run can only show a large difference; no verdict is drawn. Records go to `data/three_arm_deepseek.jsonl`.
+
+### Record: Run A was not run (2026-11-29)
+
+Appended. Before any Run A trial, a 4-trial pilot with local assignment (`trials` run 46231426070, Development, not counted) tested MiniMax-M3.1-Flash through the NVIDIA API. All four trials hit the 30-minute wall-clock limit after 40 to 72 turns; three failed because the agent had not finished. The provider is too slow for this task, so a run there would measure provider speed and could not be compared with the primary. Run A was therefore not dispatched: experiment 2089 'Handoff: Skill v2 run 2' has no exposures and was completed on 2026-11-29T06:31:53Z with rollout decision `control` (ops run 46233869419; 5 fresh identities returned `prompt`). Skill v2 remains not measured on MiniMax-M3.1-Flash.
+
+## Amendment: Run D, a second block of the three-arm run (2026-11-29)
+
+Appended before any trial of Run D. Same design as Run C in every respect (arms, model `deepseek-ai/DeepSeek-V4-Flash-0731` through Dahl, agent, brief, apps, limits, grader tree, flag `onboarding_method_three_arm`, experiment 'Handoff three arm DeepSeek', code branch), with a separate token grant. N = 42 further records, stage `threearm`, runner errors included; it stops early only if its token grant runs out. It was decided before any Run C result was read. Run C and Run D share one Flagsmith experiment, so Flagsmith reports them together; our own log reports each block (by `trials` run id) and both together. Exploratory, no verdict.
 
