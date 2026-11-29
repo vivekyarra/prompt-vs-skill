@@ -1,4 +1,4 @@
-"""Draw assets/models.svg: pass rate per handoff on each model, from the committed trial log.
+"""Draw docs/assets/models.svg: pass rate per handoff on each model, from the committed trial log.
 
 Numbers come from analysis/site.py (the same counts as the README tables and the results site).
 
@@ -59,8 +59,8 @@ def main() -> int:
            '<text class="t h" x="24" y="36">Prompt or Agent Skill? It depends on the model.</text>\n'
            '<text class="t s" x="24" y="56">Share of trials with a correctly wired A/B test, decided by Flagsmith Experimentation</text>\n'
            + "\n".join(body) + "\n</svg>\n")
-    (ROOT / "assets" / "models.svg").write_text(svg, encoding="utf-8", newline="\n")
-    print(f"wrote assets/models.svg ({h}px high)")
+    (ROOT / "docs" / "assets" / "models.svg").write_text(svg, encoding="utf-8", newline="\n")
+    print(f"wrote docs/assets/models.svg ({h}px high)")
     return 0
 
 

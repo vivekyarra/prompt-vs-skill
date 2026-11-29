@@ -57,7 +57,7 @@ python analysis/analyze.py --trials data/trials.jsonl \
 python analysis/crosscheck.py --flagsmith-json data/flagsmith_primary_results.json
 ```
 
-`analyze.py` also writes `assets/results.svg` and `assets/failures.svg` and appends `data/results_notes.md`. Use `--stage replication` or `--stage followup` for the other stages. Follow the stopping rule in `EXPERIMENT.md`: stop at the pre-registered count.
+`analyze.py` also writes `docs/assets/results.svg` and `docs/assets/failures.svg` and appends `data/results_notes.md`. Use `--stage replication` or `--stage followup` for the other stages. Follow the stopping rule in `EXPERIMENT.md`: stop at the pre-registered count.
 
 ## Environment variables
 

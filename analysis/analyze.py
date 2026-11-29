@@ -248,7 +248,7 @@ def screenshot_slot(snap: dict, json_path: str) -> str:
     The ready-to-uncomment markdown image line sits in a hidden HTML comment."""
     exp_id = (snap.get("experiment") or {}).get("id", "?")
     as_of = snap.get("as_of") or (snap.get("results") or {}).get("results", {}).get("as_of") or "unknown"
-    img = f"assets/flagsmith-results-{exp_id}.png"
+    img = f"docs/assets/flagsmith-results-{exp_id}.png"
     return (f"Flagsmith results page, experiment {exp_id}: dated screenshot to be added at `{img}`; the raw results "
             f"read it shows is committed as `{json_path}` (as_of {as_of}) "
             f"<!-- ![Flagsmith results page, experiment {exp_id}, as of {as_of}]({img}) -->")
@@ -1128,8 +1128,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="print the one-sentence follow-up summary (from real data) and exit")  # fmt: skip
     ap.add_argument("--regrade-summary", default="data/regrade_summary.json",
                     help="offline regrade summary (adds the sensitivity table when present)")  # fmt: skip
-    ap.add_argument("--figures-dir", default="assets",
-                    help="where results.svg and failures.svg are written (default assets)")  # fmt: skip
+    ap.add_argument("--figures-dir", default="docs/assets",
+                    help="where results.svg and failures.svg are written (default docs/assets)")  # fmt: skip
     args = ap.parse_args(argv)
     trials = load_trials(Path(args.trials))
     if not args.include_all:

@@ -34,7 +34,7 @@ flowchart LR
 ```text
 trials.yml (artifacts: trial record + diff per trial)
    +-- collect.yml -> analysis/collect.py -> data/trials.jsonl
-          +-- analysis/analyze.py    -> RESULTS.md, assets/results.svg, assets/failures.svg
+          +-- analysis/analyze.py    -> RESULTS.md, docs/assets/results.svg, docs/assets/failures.svg
           +-- analysis/crosscheck.py -> our counts vs Flagsmith's exposure and event counts
 ```
 
