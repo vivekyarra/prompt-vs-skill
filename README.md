@@ -245,6 +245,10 @@ EXPERIMENT.md  pre-registration        RESULTS.md  generated results
 - [Fairness](docs/fairness.md): what was held equal between the two handoffs
 - [Flagsmith SDK notes](docs/flagsmith-sdk-notes.md): SDK behaviour verified during the build
 
+## Contributing and security
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+
 ## Built by
 
 [Vivek Yarra](https://github.com/vivekyarra) for **Toggle Wars: The Flagsmith Experimentation Hackathon** (WeMakeDevs × Flagsmith), Track 01: Test Something Real. MIT licensed.
