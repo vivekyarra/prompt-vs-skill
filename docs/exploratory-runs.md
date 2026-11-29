@@ -116,3 +116,45 @@ Notes:
 
 - Sample ratio: prompt 29, skill v2 11 against an equal split; chi-square = 8.10, p = 0.0044 (a mismatch; read this run with extra care).
 - Flagsmith's result (snapshot `data/flagsmith_deepseek_skill_v2_results.json`): control 26 of 29, skill 10 of 11, the same as our log.
+
+## Confirmation run on MiniMax M2.7 (Run K)
+
+A repeat of Run J as a separate Flagsmith experiment, declared after the Run J result was known: flag `onboarding_method_three_arm_minimax_2` (experiment 2736, Development environment).
+
+- Completed trials: 240, model `MiniMaxAI/MiniMax-M2.7`. Records: `data/three_arm_minimax_confirmation.jsonl`.
+- `trials` runs: 46250260588, 46250269003, 46250277774, 46250286506, 46250295648.
+
+| Arm | Passed | Rate | 95% credible interval | Median turns | Median tokens | Median minutes | Time limit reached |
+|---|---|---|---|---|---|---|---|
+| prompt | 4/66 | 6.1% | [2.5%, 14.6%] | 26 | 386710 | 3.0 | 2 |
+| skill v1 | 20/91 | 22.0% | [14.8%, 31.5%] | 27 | 427263 | 3.7 | 3 |
+| skill v2 | 29/83 | 34.9% | [25.6%, 45.6%] | 26 | 408762 | 5.0 | 4 |
+
+| Comparison | Difference in pass rate | 95% credible interval | P(first is better) |
+|---|---|---|---|
+| skill v1 minus prompt | +0.152 | [+0.047, +0.257] | 99.7% |
+| skill v2 minus prompt | +0.280 | [+0.160, +0.397] | >99.9% |
+| skill v2 minus skill v1 | +0.127 | [-0.005, +0.258] | 97.0% |
+
+| Stack | prompt | skill v1 | skill v2 |
+|---|---|---|---|
+| react | 3/27 | 5/36 | 11/33 |
+| node | 1/21 | 3/29 | 6/24 |
+| python | 0/18 | 12/26 | 12/26 |
+
+First failed check of each failed trial:
+
+| First failed check | prompt | skill v1 | skill v2 |
+|---|---|---|---|
+| C1 | 23 | 36 | 22 |
+| C2 | 36 | 33 | 28 |
+| C3 | 0 | 0 | 2 |
+| C4 | 2 | 2 | 0 |
+| C6 | 1 | 0 | 2 |
+
+Notes:
+
+- Sample ratio: prompt 66, skill v1 91, skill v2 83 against an equal split; chi-square = 4.08, p = 0.1304 (OK).
+- 90 further trials ended in a model-provider error before the agent finished (prompt 31, skill v1 29, skill v2 30) and, as declared for this run, were not re-run; their records are in the same file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: prompt 4/97 (4.1%), skill v1 20/120 (16.7%), skill v2 29/113 (25.7%).
+- Flagsmith's counts (snapshot `data/flagsmith_three_arm_minimax_confirmation_results.json`): control 4 of 97 exposures (4.1%), skill_v1 20 of 120 (16.7%), skill_v2 29 of 113 (25.7%). Flagsmith's pass counts are the same as our log.
+- Confirmed by the test declared before the run: each skill arm has a higher pass rate than the prompt arm, and the 95% credible interval of each difference excludes zero.

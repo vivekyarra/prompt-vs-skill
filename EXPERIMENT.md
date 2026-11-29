@@ -223,6 +223,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Run K declared) | this commit | Appended "Amendment: Run K, a confirmation run of Run J on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 | 2026-11-29 (Runs C to J finished) | this commit | Appended "Record: Runs C to J finished, with replacement trials" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (Run K time limit) | this commit | Appended "Amendment: Run K runs to its last trial" at the end of this file, before the declared stop time and before any Run K record was read. No existing line was edited. | amendment |
+| 2026-11-29 (Run K finished) | this commit | Appended "Record: Run K finished" at the end of this file. No existing line was edited. | record |
 
 ### Comparison with the frozen commit
 
@@ -401,4 +402,13 @@ Appended before any trial of Run K. Exploratory, analysed on its own, never pool
 ## Amendment: Run K runs to its last trial (2026-11-29)
 
 Appended while Run K was running, before its declared stop time of 11:45 UTC. The time limit of Run K is removed so that the trials already queued can finish; the size and everything else stay as declared. No Run K trial record had been read when this was decided. What was known: job counts (about 39 trials still to finish) and that some trials had ended in provider errors.
+
+## Record: Run K finished (2026-11-29)
+
+Run K (confirmation run on MiniMax M2.7, Flagsmith experiment 2736) ran all 330 declared trials in `trials` runs 46250260588, 46250269003, 46250277774, 46250286506 and 46250295648; the last trial ended after the first declared stop time, under the amendment above. 240 trials completed and 90 ended in a provider error (prompt 31, skill v1 29, skill v2 30); as declared, these were not replaced. Records: `data/three_arm_minimax_confirmation.jsonl`.
+
+- Completed trials: prompt 4 of 66, skill v1 20 of 91, skill v2 29 of 83. Differences against the prompt: skill v1 +0.152 [+0.047, +0.257], skill v2 +0.280 [+0.160, +0.397]. By the test declared before the run, the Run J result is confirmed.
+- Flagsmith snapshot `data/flagsmith_three_arm_minimax_confirmation_results.json` (ops run 46261932730, as of 2026-11-29T12:22:42Z): control n = 97, sum = 4; skill_v1 n = 120, sum = 20; skill_v2 n = 113, sum = 29. The pass counts agree with our log. The snapshot holds no inference block for this experiment.
+- The experiment was completed with rollout decision control (ops run 46262814127).
+- Exploratory, analysed on its own, never pooled with the primary result or the replication.
 

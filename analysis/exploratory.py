@@ -57,6 +57,11 @@ RUNS = [
         "title": "Confirmation run on MiniMax M2.7 (Run K)",
         "what": "A repeat of Run J as a separate Flagsmith experiment, declared after the Run J result was known: flag "
                 "`onboarding_method_three_arm_minimax_2` (experiment 2736, Development environment).",
+        "rerun": False,
+        "notes": ["Flagsmith's counts (snapshot `data/flagsmith_three_arm_minimax_confirmation_results.json`): control 4 of 97 exposures (4.1%), "
+                  "skill_v1 20 of 120 (16.7%), skill_v2 29 of 113 (25.7%). Flagsmith's pass counts are the same as our log.",
+                  "Confirmed by the test declared before the run: each skill arm has a higher pass rate than the prompt arm, "
+                  "and the 95% credible interval of each difference excludes zero."],
     },
 ]
 
@@ -149,8 +154,8 @@ def section(run: dict, seed: int) -> list[str]:
         full = {a: (counts[a][0], counts[a][1] + e[a]) for a in arms}
         out.append(
             f"- {len(errs)} further trials ended in a model-provider error before the agent finished "
-            f"({', '.join(f'{ARM_LABEL[a]} {e[a]}' for a in arms)}) and were re-run as declared in `EXPERIMENT.md`; their records are in the same "
-            f"file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: "
+            f"({', '.join(f'{ARM_LABEL[a]} {e[a]}' for a in arms)}) " + ("and were re-run as declared in `EXPERIMENT.md`" if run.get("rerun", True) else "and, as declared for this run, were not re-run") + "; their records are in the same "
+            "file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: "
             + ", ".join(f"{ARM_LABEL[a]} {full[a][0]}/{full[a][1]} ({pct(full[a][0] / full[a][1])})" for a in arms) + ".")
     for note in run.get("notes", []):
         out.append(f"- {note}")
