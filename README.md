@@ -21,7 +21,7 @@
 python -m runner --dry-run --scripted-agent-apply-reference --trial-id trial-readme-1 --out-dir out   # one full trial, no credentials
 ```
 
-<p align="center"><a href="https://youtu.be/DUvWRhDo1io"><b>▶ Watch the 3-minute video</b></a> · <a href="https://github.com/Flagsmith/flagsmith/issues/9170"><b>Findings filed with Flagsmith</b></a> · <a href="https://vivekyarra.github.io/prompt-vs-skill/"><b>Live results site</b></a> · <a href="RESULTS.md"><b>Results</b></a> · <a href="EXPERIMENT.md"><b>Pre-registration</b></a></p>
+<p align="center"><a href="https://youtu.be/wZujX-w_Mn8"><b>▶ Watch the 3-minute video</b></a> · <a href="https://github.com/Flagsmith/flagsmith/issues/9170"><b>Findings filed with Flagsmith</b></a> · <a href="https://vivekyarra.github.io/prompt-vs-skill/"><b>Live results site</b></a> · <a href="RESULTS.md"><b>Results</b></a> · <a href="EXPERIMENT.md"><b>Pre-registration</b></a></p>
 
 ---
 
