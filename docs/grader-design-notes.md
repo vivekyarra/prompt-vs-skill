@@ -65,7 +65,7 @@ turned into a fail, so tests written for a keyless setup are unaffected, and a g
 (B1). Self-tests: Python and Node reference apps made to throw at import without the key
 (`test_c1_passes_when_test_needs_key_at_import`) pass C1. Replays are recorded in `data/corrections.jsonl`.
 
-## Known limitation (C6)
+## Scope of check C6
 
 The grader's Flagsmith emulator returns a fixed variant key and the value `Join free`. An integration that branches on the
 variation KEY (e.g. `flag.variant === 'Join_free'`) instead of the flag VALUE cannot be verified against the emulator and is
