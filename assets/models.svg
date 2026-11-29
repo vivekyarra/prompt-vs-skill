@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 498" width="860" height="498" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Pass rate per handoff on three models</title>
+<desc id="dsc">MiniMax M3.1 Flash Official prompt 108/108; MiniMax M3.1 Flash Skill v1 96/112; DeepSeek V4 Flash Official prompt 83/92; DeepSeek V4 Flash Skill v1 93/99; DeepSeek V4 Flash Skill v2 100/103; MiniMax M2.7 Official prompt 5/110; MiniMax M2.7 Skill v1 27/119; MiniMax M2.7 Skill v2 31/101</desc>
+<style>
+  svg{color:#1f2328}
+  .t{fill:currentColor;font-family:Helvetica,Arial,sans-serif}
+  .h{font-size:22px;font-weight:700}.s{font-size:13px;opacity:.75}.g{font-size:16px;font-weight:700}
+  .m{font-size:13px}.b{font-size:14px;font-weight:700}.tr{fill:currentColor;opacity:.09}
+  .bg{fill:#ffffff}
+  @media (prefers-color-scheme: dark){svg{color:#e6edf3}.bg{fill:#0d1117}}
+</style>
+<rect class="bg" width="860" height="498"/>
+<text class="t h" x="24" y="36">Prompt or Agent Skill? It depends on the model.</text>
+<text class="t s" x="24" y="56">Share of trials with a correctly wired A/B test, decided by Flagsmith Experimentation</text>
+<text class="t g" x="24" y="78">MiniMax M3.1 Flash</text>
+<text class="t s" x="24" y="96">pre-registered · Flagsmith experiment 728 · the prompt wins</text>
+<text class="t m" x="188" y="128" text-anchor="end">Official prompt</text>
+<rect class="tr" x="200" y="112" width="500" height="22" rx="5"/>
+<rect x="200" y="112" width="500.0" height="22" rx="5" fill="#7b5cff"/>
+<text class="t b" x="712" y="128">100.0%</text>
+<text class="t s" x="770" y="128">108/108</text>
+<text class="t m" x="188" y="158" text-anchor="end">Skill v1</text>
+<rect class="tr" x="200" y="142" width="500" height="22" rx="5"/>
+<rect x="200" y="142" width="428.6" height="22" rx="5" fill="#c97a0a"/>
+<text class="t b" x="712" y="158">85.7%</text>
+<text class="t s" x="770" y="158">96/112</text>
+<text class="t g" x="24" y="198">DeepSeek V4 Flash</text>
+<text class="t s" x="24" y="216">Flagsmith experiment 2104 · Flagsmith picks skill_v2</text>
+<text class="t m" x="188" y="248" text-anchor="end">Official prompt</text>
+<rect class="tr" x="200" y="232" width="500" height="22" rx="5"/>
+<rect x="200" y="232" width="451.1" height="22" rx="5" fill="#7b5cff"/>
+<text class="t b" x="712" y="248">90.2%</text>
+<text class="t s" x="770" y="248">83/92</text>
+<text class="t m" x="188" y="278" text-anchor="end">Skill v1</text>
+<rect class="tr" x="200" y="262" width="500" height="22" rx="5"/>
+<rect x="200" y="262" width="469.7" height="22" rx="5" fill="#c97a0a"/>
+<text class="t b" x="712" y="278">93.9%</text>
+<text class="t s" x="770" y="278">93/99</text>
+<text class="t m" x="188" y="308" text-anchor="end">Skill v2</text>
+<rect class="tr" x="200" y="292" width="500" height="22" rx="5"/>
+<rect x="200" y="292" width="485.4" height="22" rx="5" fill="#f5a623"/>
+<text class="t b" x="712" y="308">97.1%</text>
+<text class="t s" x="770" y="308">100/103</text>
+<text class="t g" x="24" y="348">MiniMax M2.7</text>
+<text class="t s" x="24" y="366">Flagsmith experiment 2165 · Flagsmith picks skill_v2</text>
+<text class="t m" x="188" y="398" text-anchor="end">Official prompt</text>
+<rect class="tr" x="200" y="382" width="500" height="22" rx="5"/>
+<rect x="200" y="382" width="22.7" height="22" rx="5" fill="#7b5cff"/>
+<text class="t b" x="712" y="398">4.5%</text>
+<text class="t s" x="770" y="398">5/110</text>
+<text class="t m" x="188" y="428" text-anchor="end">Skill v1</text>
+<rect class="tr" x="200" y="412" width="500" height="22" rx="5"/>
+<rect x="200" y="412" width="113.4" height="22" rx="5" fill="#c97a0a"/>
+<text class="t b" x="712" y="428">22.7%</text>
+<text class="t s" x="770" y="428">27/119</text>
+<text class="t m" x="188" y="458" text-anchor="end">Skill v2</text>
+<rect class="tr" x="200" y="442" width="500" height="22" rx="5"/>
+<rect x="200" y="442" width="153.5" height="22" rx="5" fill="#f5a623"/>
+<text class="t b" x="712" y="458">30.7%</text>
+<text class="t s" x="770" y="458">31/101</text>
+</svg>
