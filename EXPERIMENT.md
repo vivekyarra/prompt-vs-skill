@@ -218,6 +218,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Runs E to I declared) | this commit | Appended "Amendment: Runs E to I, five further blocks of the three-arm run" at the end of this file, before any trial of those runs. No existing line was edited. | amendment |
 | 2026-11-29 (Run J declared) | this commit | Appended "Amendment: Run J, a three-arm run on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 | 2026-11-29 (Run J time limit) | this commit | Appended "Amendment: Run J time limit moved to 13:00 UTC" at the end of this file, while Run J was running and before any of its records was read. No existing line was edited. | amendment |
+| 2026-11-29 (Run B finished) | this commit | Appended "Record: Run B finished" at the end of this file. No existing line was edited. | record |
 
 ### Comparison with the frozen commit
 
@@ -354,4 +355,13 @@ What was known when this was decided: a pilot of 4 trials with local assignment 
 ## Amendment: Run J time limit moved to 13:00 UTC (2026-11-29)
 
 Appended while Run J was running. The stop time of Run J moves from 10:30 UTC to 13:00 UTC on 2026-11-29, so that all 330 declared trials can finish; the size and everything else stay as declared. The reason is throughput: GitHub ran fewer jobs in parallel than expected. No Run J record had been read when this was decided; only job counts (finished, queued, failed) were known. Runs B to I have no time limit and are not changed.
+
+## Record: Run B finished (2026-11-29)
+
+Run B (prompt against skill v2 on DeepSeek V4 Flash, Flagsmith experiment 2088, Development) ran all 40 declared trials in `trials` run 46232273550, with no runner error and no limit hit. Records: `data/deepseek_skill_v2.jsonl`. Flagsmith results snapshot: `data/flagsmith_deepseek_skill_v2_results.json` (ops run 46242694728, as of 2026-11-29T08:32:11Z).
+
+- Our log: prompt 26 of 29 passed, skill v2 10 of 11 passed. Flagsmith: control n = 29, sum = 26; skill n = 11, sum = 10. The two agree.
+- Sample ratio: 29 to 11 against a 50/50 flag (chi-square 8.10, p = 0.0044). This is a sample ratio mismatch and is reported with the run. We did not find its cause.
+- Experiment 2088 was completed with rollout decision control at 2026-11-29T08:33:19Z (ops run 46243118536); five fresh identities then all received `prompt`.
+- Exploratory, no verdict, never pooled.
 

@@ -1,0 +1,125 @@
+{
+ "as_of": "2026-11-29T08:32:11.430585Z",
+ "environment": "Development",
+ "experiment": {
+  "ended_at": null,
+  "id": 2088,
+  "name": "Handoff DeepSeek skill v2",
+  "rollout_decision": null,
+  "started_at": "2026-11-29T06:09:49.643107Z",
+  "status": "running"
+ },
+ "fresh": true,
+ "results": {
+  "results": {
+   "as_of": "2026-11-29T08:32:11.430585Z",
+   "is_final": false,
+   "last_error_at": null,
+   "payload": {
+    "exposures_timeseries": {
+     "granularity": "hour",
+     "points": [
+      {
+       "bucket": "2026-11-29T06:00:00+00:00",
+       "new_identities": {
+        "control": 17,
+        "skill": 3
+       }
+      },
+      {
+       "bucket": "2026-11-29T07:00:00+00:00",
+       "new_identities": {
+        "control": 11,
+        "skill": 8
+       }
+      },
+      {
+       "bucket": "2026-11-29T08:00:00+00:00",
+       "new_identities": {
+        "control": 1
+       }
+      }
+     ]
+    },
+    "metrics": [
+     {
+      "conversions_timeseries": {
+       "granularity": "hour",
+       "points": [
+        {
+         "bucket": "2026-11-29T06:00:00+00:00",
+         "converted_identities": {
+          "control": 12,
+          "skill": 3
+         }
+        },
+        {
+         "bucket": "2026-11-29T07:00:00+00:00",
+         "converted_identities": {
+          "control": 13,
+          "skill": 4
+         }
+        },
+        {
+         "bucket": "2026-11-29T08:00:00+00:00",
+         "converted_identities": {
+          "control": 1,
+          "skill": 3
+         }
+        }
+       ]
+      },
+      "inference": {
+       "skill": null
+      },
+      "metric_id": 744,
+      "variants": {
+       "control": {
+        "n": 29,
+        "sum": 26.0,
+        "sum_squares": 26.0
+       },
+       "skill": {
+        "n": 11,
+        "sum": 10.0,
+        "sum_squares": 10.0
+       }
+      }
+     },
+     {
+      "conversions_timeseries": {
+       "granularity": "hour",
+       "points": []
+      },
+      "inference": {
+       "skill": null
+      },
+      "metric_id": 745,
+      "variants": {
+       "control": {
+        "n": 29,
+        "sum": 0.0,
+        "sum_squares": 0.0
+       },
+       "skill": {
+        "n": 11,
+        "sum": 0.0,
+        "sum_squares": 0.0
+       }
+      }
+     }
+    ],
+    "srm_p_value": null
+   },
+   "refresh_requested_at": "2026-11-29T08:32:08.057245Z"
+  }
+ },
+ "snapshot_utc": "2026-11-29T08:32:29Z",
+ "warehouse": [
+  {
+   "status": "created",
+   "total_events_received": 640,
+   "unique_events_count": 3
+  }
+ ]
+}
