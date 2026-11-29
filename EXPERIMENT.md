@@ -224,6 +224,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Runs C to J finished) | this commit | Appended "Record: Runs C to J finished, with replacement trials" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (Run K time limit) | this commit | Appended "Amendment: Run K runs to its last trial" at the end of this file, before the declared stop time and before any Run K record was read. No existing line was edited. | amendment |
 | 2026-11-29 (Run K finished) | this commit | Appended "Record: Run K finished" at the end of this file. No existing line was edited. | record |
+| 2026-11-29 (Run L declared) | this commit | Appended "Amendment: Run L, a three-arm run on DeepSeek with a tight token budget" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -411,4 +412,16 @@ Run K (confirmation run on MiniMax M2.7, Flagsmith experiment 2736) ran all 330 
 - Flagsmith snapshot `data/flagsmith_three_arm_minimax_confirmation_results.json` (ops run 46261932730, as of 2026-11-29T12:22:42Z): control n = 97, sum = 4; skill_v1 n = 120, sum = 20; skill_v2 n = 113, sum = 29. The pass counts agree with our log. The snapshot holds no inference block for this experiment.
 - The experiment was completed with rollout decision control (ops run 46262814127).
 - Exploratory, analysed on its own, never pooled with the primary result or the replication.
+
+## Amendment: Run L, a three-arm run on DeepSeek with a tight token budget (2026-11-29)
+
+Appended before any trial of Run L. Exploratory, analysed on its own, never pooled with any other run.
+
+- **Question:** in the earlier runs the guardrail `over_budget` almost never fired, because the limits (220 turns, 12M tokens) were far above what a trial uses. Run L asks what the guardrail shows when the budget is close to real use.
+- **Design:** identical to Run C (three arms, model `deepseek-ai/DeepSeek-V4-Flash-0731` through Dahl, agent, brief, apps, grader tree, metrics, stage `threearm`, code from `main`), with one change: the token limit is 1,500,000 per trial. The turn limit stays at 220.
+- **How the budget was chosen:** from Run C to I, already seen: median tokens per trial were 1.64M for the prompt arm, 0.86M for skill v1 and 1.20M for skill v2. The limit sits between them, so this run is expected to separate the arms on the guardrail, and it is reported with that in mind.
+- **Flagsmith:** its own flag `onboarding_method_three_arm_budget` and its own experiment 'Handoff three arm DeepSeek tight budget' in the Development environment. Metrics as before: `integration_verified` (primary) and `over_budget` (guardrail).
+- **Size:** N = 90 records in three blocks of 30. It stops at 16:45 UTC on 2026-11-29 or when a token grant runs out. Provider-error trials are not replaced; they are counted in a note.
+- **Records:** `data/three_arm_deepseek_budget.jsonl`.
+- **Reported:** per arm, the share of trials that went over budget and the pass rate, with intervals. No verdict.
 
