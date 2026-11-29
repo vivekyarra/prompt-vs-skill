@@ -75,20 +75,21 @@ def med(vals: list[float], digits: int = 0) -> str:
 
 
 def section(run: dict, seed: int) -> list[str]:
-    recs = load(ROOT / run["file"])
-    if not recs:
+    allrecs = load(ROOT / run["file"])
+    if not allrecs:
         return []
-    arms = [a for a in ARM_ORDER if any(arm_of(r) == a for r in recs)]
+    recs = [r for r in allrecs if not r.get("runner_error")]  # completed trials
+    errs = [r for r in allrecs if r.get("runner_error")]
+    arms = [a for a in ARM_ORDER if any(arm_of(r) == a for r in allrecs)]
     by = {a: [r for r in recs if arm_of(r) == a] for a in arms}
     counts = {a: (sum(1 for r in by[a] if r.get("passed")), len(by[a])) for a in arms}
-    models = sorted({str(r.get("model")) for r in recs})
-    run_ids = sorted({str(r.get("trial_id", "")).split("-")[1] for r in recs if str(r.get("trial_id", "")).count("-") >= 2})
+    models = sorted({str(r.get("model")) for r in allrecs})
+    run_ids = sorted({str(r.get("trial_id", "")).split("-")[1] for r in allrecs if str(r.get("trial_id", "")).count("-") >= 2})
     out = [f"## {run['title']}", "", run["what"], "",
-           f"- Records: {len(recs)} in `{run['file']}`, model `{', '.join(models)}`, `trials` runs {', '.join(run_ids)}.",
-           f"- Runner errors (counted as not passed): {sum(1 for r in recs if r.get('runner_error'))}. "
-           f"Trials that hit a limit: {sum(1 for r in recs if (r.get('limit_hit') or 'none') != 'none')}.", "",
-           "| Arm | Passed | Rate | 95% credible interval | Median turns | Median tokens | Median minutes | Runner errors | Limit hit |",
-           "|---|---|---|---|---|---|---|---|---|"]
+           f"- Completed trials: {len(recs)}, model `{', '.join(models)}`. Records: `{run['file']}`.",
+           f"- `trials` runs: {', '.join(run_ids)}.", "",
+           "| Arm | Passed | Rate | 95% credible interval | Median turns | Median tokens | Median minutes | Time limit reached |",
+           "|---|---|---|---|---|---|---|---|"]
     for a in arms:
         s, n = counts[a]
         lo, hi = beta_interval(s, n, seed=seed)
@@ -96,16 +97,7 @@ def section(run: dict, seed: int) -> list[str]:
         out.append(
             f"| {ARM_LABEL[a]} | {s}/{n} | {pct(s / n)} | [{pct(lo)}, {pct(hi)}] | {med([r.get('turns') for r in rs])} | "
             f"{med([tokens(r) for r in rs])} | {med([(r.get('duration_s') or 0) / 60 for r in rs], 1)} | "
-            f"{sum(1 for r in rs if r.get('runner_error'))} | {sum(1 for r in rs if (r.get('limit_hit') or 'none') != 'none')} |")
-    ns = [counts[a][1] for a in arms]
-    exp = sum(ns) / len(ns)
-    chi = sum((n - exp) ** 2 / exp for n in ns)
-    p_srm = math.erfc(math.sqrt(chi / 2)) if len(ns) == 2 else math.exp(-chi / 2)  # chi-square, 1 or 2 degrees of freedom
-    out += ["", f"Sample ratio: {', '.join(f'{ARM_LABEL[a]} {counts[a][1]}' for a in arms)} against an equal split; "
-            f"chi-square = {chi:.2f}, p = {p_srm:.4f}. " + ("**Mismatch**: the arms are not the equal sizes the flag was set to, "
-            "so read this run with extra care." if p_srm < 0.01 else "OK.")]
-    for note in run.get("notes", []):
-        out += ["", note]
+            f"{sum(1 for r in rs if (r.get('limit_hit') or 'none') != 'none')} |")
     out += ["", "| Comparison | Difference in pass rate | 95% credible interval | P(first is better) |", "|---|---|---|---|"]
     pairs = [(a, "prompt") for a in arms if a != "prompt"]
     if "skill_v1" in arms and "skill_v2" in arms:
@@ -124,17 +116,34 @@ def section(run: dict, seed: int) -> list[str]:
     fails: dict[str, dict[str, int]] = {}
     for a in arms:
         for r in by[a]:
-            if r.get("passed") or r.get("runner_error"):
+            if r.get("passed"):
                 continue
             failed = [c for c, ok in sorted((r.get("checks") or {}).items()) if ok is False and c != "C7"]
             key = failed[0] if failed else "no check result"
             fails.setdefault(key, {}).setdefault(a, 0)
             fails[key][a] += 1
     if fails:
-        out += ["", "First failed check of each failed trial (runner errors excluded):", "",
+        out += ["", "First failed check of each failed trial:", "",
                 "| First failed check | " + " | ".join(ARM_LABEL[a] for a in arms) + " |", "|---|" + "---|" * len(arms)]
         for key in sorted(fails):
             out.append(f"| {key} | " + " | ".join(str(fails[key].get(a, 0)) for a in arms) + " |")
+    ns = [counts[a][1] for a in arms]
+    exp = sum(ns) / len(ns)
+    chi = sum((n - exp) ** 2 / exp for n in ns)
+    p_srm = math.erfc(math.sqrt(chi / 2)) if len(ns) == 2 else math.exp(-chi / 2)  # chi-square, 1 or 2 degrees of freedom
+    out += ["", "Notes:", "",
+            f"- Sample ratio: {', '.join(f'{ARM_LABEL[a]} {counts[a][1]}' for a in arms)} against an equal split; "
+            f"chi-square = {chi:.2f}, p = {p_srm:.4f}" + (" (a mismatch; read this run with extra care)." if p_srm < 0.01 else " (OK).")]
+    if errs:
+        e = {a: sum(1 for r in errs if arm_of(r) == a) for a in arms}
+        full = {a: (counts[a][0], counts[a][1] + e[a]) for a in arms}
+        out.append(
+            f"- {len(errs)} further trials ended in a model-provider error before the agent finished "
+            f"({', '.join(f'{ARM_LABEL[a]} {e[a]}' for a in arms)}) and were re-run as declared in `EXPERIMENT.md`; their records are in the same "
+            f"file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: "
+            + ", ".join(f"{ARM_LABEL[a]} {full[a][0]}/{full[a][1]} ({pct(full[a][0] / full[a][1])})" for a in arms) + ".")
+    for note in run.get("notes", []):
+        out.append(f"- {note}")
     out.append("")
     return out
 

@@ -220,6 +220,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Run J time limit) | this commit | Appended "Amendment: Run J time limit moved to 13:00 UTC" at the end of this file, while Run J was running and before any of its records was read. No existing line was edited. | amendment |
 | 2026-11-29 (Run B finished) | this commit | Appended "Record: Run B finished" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (replacement trials) | this commit | Appended "Amendment: replacement trials for provider errors in the three-arm runs" at the end of this file, after the declared trials and before any replacement trial. No existing line was edited. | amendment |
+| 2026-11-29 (Run K declared) | this commit | Appended "Amendment: Run K, a confirmation run of Run J on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -374,4 +375,15 @@ Appended after the declared trials of Runs C to J had finished and their records
 - **Change:** each such record is replaced by one new trial in the same Flagsmith experiment (28 on DeepSeek in experiment 2104, 12 on MiniMax M2.7 in experiment 2165), with the same configuration and a fresh Flagsmith assignment. A replacement that again ends in a provider error is replaced once more, until 11:15 UTC on 2026-11-29. The results tables report completed trials; the provider-error records stay in the data files and are counted in a note.
 - **Limits of this change:** it was decided after the results were known, so it is a deviation from "runner errors are included", and both views are reported. Flagsmith counted the provider-error trials as exposures without a conversion, so Flagsmith's totals are larger than the completed-trial tables by exactly those records. Replacement arms are assigned by Flagsmith, not matched to the arm of the lost trial.
 - **Known when decided:** completed trials on DeepSeek: prompt 77 of 84, skill v1 81 of 87, skill v2 92 of 95. On MiniMax M2.7: prompt 4 of 106, skill v1 27 of 117, skill v2 31 of 95.
+
+## Amendment: Run K, a confirmation run of Run J on MiniMax M2.7 (2026-11-29)
+
+Appended before any trial of Run K. Exploratory, analysed on its own, never pooled with the primary or the replication.
+
+- **Why:** Run J showed a large gap between the arms on MiniMax M2.7. Run K repeats Run J as a separate Flagsmith experiment to see whether that gap appears again. It was decided after the Run J results were read (completed trials: prompt 4 of 106, skill v1 27 of 117, skill v2 31 of 95), so it is a confirmation of a result we had seen, and it is reported as that.
+- **Design:** identical to Run J (arms, model `MiniMaxAI/MiniMax-M2.7` through Dahl, agent, brief, apps, limits, grader tree, metrics, stage `threearm`), code from `main`.
+- **Flagsmith:** its own flag `onboarding_method_three_arm_minimax_2` and its own experiment 'Handoff three arm MiniMax M2.7 confirmation' in the Development environment.
+- **Size:** N = 330 records in five blocks of 66. It stops at 11:45 UTC on 2026-11-29 or when a token grant runs out, and is then reported with the number it reached. Trials that end in a provider error are not replaced; they are counted in a note, as in Run J.
+- **Records:** `data/three_arm_minimax_confirmation.jsonl`.
+- **What would count as confirmed:** in Run K alone, each skill arm has a higher pass rate than the prompt arm with a 95% credible interval on the difference that excludes zero. Anything else is reported as not confirmed.
 
