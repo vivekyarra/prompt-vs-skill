@@ -261,7 +261,7 @@ def test_screenshot_slot_is_text_with_hidden_image_line():
 
     snap = {"as_of": "2026-11-27T08:38:18Z", "experiment": {"id": 728}}
     slot = a.screenshot_slot(snap, "data/flagsmith_primary_results.json")
-    assert "Flagsmith results page, experiment 728: dated screenshot to be added at `assets/flagsmith-results-728.png`" in slot
+    assert "Flagsmith results page, experiment 728: dated screenshot to be added at `docs/assets/flagsmith-results-728.png`" in slot
     assert "(as_of 2026-11-27T08:38:18Z)" in slot
     # the image link exists only inside an HTML comment
     assert slot.count("![") == 1 and slot.index("<!--") < slot.index("![") < slot.index("-->")
