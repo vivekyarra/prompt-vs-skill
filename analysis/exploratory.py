@@ -155,7 +155,7 @@ def section(run: dict, seed: int) -> list[str]:
         out.append(
             f"- {len(errs)} further trials ended in a model-provider error before the agent finished "
             f"({', '.join(f'{ARM_LABEL[a]} {e[a]}' for a in arms)}) " + ("and were re-run as declared in `EXPERIMENT.md`" if run.get("rerun", True) else "and, as declared for this run, were not re-run") + "; their records are in the same "
-            f"file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: "
+            "file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: "
             + ", ".join(f"{ARM_LABEL[a]} {full[a][0]}/{full[a][1]} ({pct(full[a][0] / full[a][1])})" for a in arms) + ".")
     for note in run.get("notes", []):
         out.append(f"- {note}")
