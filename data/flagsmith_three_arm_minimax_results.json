@@ -1,0 +1,193 @@
+{
+ "as_of": "2026-11-29T10:48:25.281727Z",
+ "environment": "Development",
+ "experiment": {
+  "ended_at": null,
+  "id": 2165,
+  "name": "Handoff three arm MiniMax M2.7",
+  "rollout_decision": null,
+  "started_at": "2026-11-29T06:57:39.888639Z",
+  "status": "running"
+ },
+ "fresh": true,
+ "results": {
+  "results": {
+   "as_of": "2026-11-29T10:48:25.281727Z",
+   "is_final": false,
+   "last_error_at": null,
+   "payload": {
+    "exposures_timeseries": {
+     "granularity": "hour",
+     "points": [
+      {
+       "bucket": "2026-11-29T07:00:00+00:00",
+       "new_identities": {
+        "control": 30,
+        "skill_v1": 25,
+        "skill_v2": 14
+       }
+      },
+      {
+       "bucket": "2026-11-29T08:00:00+00:00",
+       "new_identities": {
+        "control": 34,
+        "skill_v1": 31,
+        "skill_v2": 31
+       }
+      },
+      {
+       "bucket": "2026-11-29T09:00:00+00:00",
+       "new_identities": {
+        "control": 49,
+        "skill_v1": 68,
+        "skill_v2": 60
+       }
+      },
+      {
+       "bucket": "2026-11-29T10:00:00+00:00",
+       "new_identities": {
+        "control": 1
+       }
+      }
+     ]
+    },
+    "metrics": [
+     {
+      "conversions_timeseries": {
+       "granularity": "hour",
+       "points": [
+        {
+         "bucket": "2026-11-29T07:00:00+00:00",
+         "converted_identities": {
+          "control": 1,
+          "skill_v1": 4,
+          "skill_v2": 5
+         }
+        },
+        {
+         "bucket": "2026-11-29T08:00:00+00:00",
+         "converted_identities": {
+          "control": 2,
+          "skill_v1": 6,
+          "skill_v2": 4
+         }
+        },
+        {
+         "bucket": "2026-11-29T09:00:00+00:00",
+         "converted_identities": {
+          "control": 1,
+          "skill_v1": 17,
+          "skill_v2": 22
+         }
+        },
+        {
+         "bucket": "2026-11-29T10:00:00+00:00",
+         "converted_identities": {
+          "control": 1
+         }
+        }
+       ]
+      },
+      "inference": {
+       "skill_v1": {
+        "chance_to_win": 0.9549035916785228,
+        "ci_high": 8.550442572307396,
+        "ci_low": -0.6214103142428788,
+        "lift": 3.9645161290322584
+       },
+       "skill_v2": {
+        "chance_to_win": 0.9665653775219634,
+        "ci_high": 11.861347137259965,
+        "ci_low": -0.39848999440282196,
+        "lift": 5.731428571428572
+       }
+      },
+      "metric_id": 744,
+      "variants": {
+       "control": {
+        "n": 114,
+        "sum": 5.0,
+        "sum_squares": 5.0
+       },
+       "skill_v1": {
+        "n": 124,
+        "sum": 27.0,
+        "sum_squares": 27.0
+       },
+       "skill_v2": {
+        "n": 105,
+        "sum": 31.0,
+        "sum_squares": 31.0
+       }
+      }
+     },
+     {
+      "conversions_timeseries": {
+       "granularity": "hour",
+       "points": [
+        {
+         "bucket": "2026-11-29T07:00:00+00:00",
+         "converted_identities": {
+          "control": 2
+         }
+        },
+        {
+         "bucket": "2026-11-29T08:00:00+00:00",
+         "converted_identities": {
+          "control": 2,
+          "skill_v1": 3,
+          "skill_v2": 1
+         }
+        },
+        {
+         "bucket": "2026-11-29T09:00:00+00:00",
+         "converted_identities": {
+          "skill_v2": 1
+         }
+        },
+        {
+         "bucket": "2026-11-29T10:00:00+00:00",
+         "converted_identities": {
+          "skill_v1": 1
+         }
+        }
+       ]
+      },
+      "inference": {
+       "skill_v1": null,
+       "skill_v2": null
+      },
+      "metric_id": 745,
+      "variants": {
+       "control": {
+        "n": 114,
+        "sum": 4.0,
+        "sum_squares": 4.0
+       },
+       "skill_v1": {
+        "n": 124,
+        "sum": 4.0,
+        "sum_squares": 4.0
+       },
+       "skill_v2": {
+        "n": 105,
+        "sum": 2.0,
+        "sum_squares": 2.0
+       }
+      }
+     }
+    ],
+    "srm_p_value": null
+   },
+   "refresh_requested_at": "2026-11-29T10:48:25.176838Z"
+  }
+ },
+ "snapshot_utc": "2026-11-29T10:48:26Z",
+ "warehouse": [
+  {
+   "status": "created",
+   "total_events_received": 1335,
+   "unique_events_count": 3
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff results</title>
+<style>
+:root { --bg:#0b0d10; --panel:#12161d; --line:#262d38; --ink:#e6e9ef; --mut:#8a93a3; --fs:#7b5cff; --fsl:#b9a8ff; --v1:#c97a0a; --v2:#f5a623; --ok:#8ff0b4; --bad:#ff8f8f; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
+a { color:var(--fsl); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 16px 80px; }
+header { padding:56px 0 28px; }
+.eyebrow { font:600 13px/1 Consolas,monospace; letter-spacing:.12em; color:var(--mut); text-transform:uppercase; }
+h1 { font-size:clamp(30px,5vw,52px); line-height:1.1; margin:14px 0 14px; letter-spacing:-.5px; }
+h1 em { font-style:normal; color:var(--fsl); }
+.lede { font-size:19px; color:#c9cfdb; max-width:780px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:30px 0 8px; }
+.stat { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+.stat b { display:block; font-size:30px; line-height:1.15; }
+.stat span { font-size:13px; color:var(--mut); }
+h2 { font-size:24px; margin:44px 0 6px; }
+.sub { color:var(--mut); margin-bottom:16px; max-width:780px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:16px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+.card .meta { font:600 12px/1.4 Consolas,monospace; letter-spacing:.08em; color:var(--mut); text-transform:uppercase; }
+.card h3 { font-size:20px; margin:6px 0 2px; }
+.card .model { color:var(--fsl); font-size:14px; margin-bottom:14px; }
+.row { margin:12px 0; }
+.row .lab { display:flex; justify-content:space-between; font-size:14px; }
+.row .lab span:last-child { color:var(--mut); font-family:Consolas,monospace; }
+.track { position:relative; height:26px; background:#1b212b; border-radius:7px; margin-top:6px; overflow:hidden; }
+.fill { height:100%; border-radius:7px; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1); }
+.ci { position:absolute; top:11px; height:4px; background:#ffffffaa; border-radius:2px; }
+.pct { position:absolute; right:8px; top:2px; font-weight:700; font-size:15px; text-shadow:0 1px 3px #000; }
+.diff { font-size:13px; color:#c9cfdb; margin-top:10px; border-top:1px solid var(--line); padding-top:10px; }
+.diff div { display:flex; justify-content:space-between; gap:8px; }
+.diff .clear { color:var(--ok); }
+.note { font-size:12.5px; color:var(--mut); margin-top:8px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+select, input { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; font-size:14px; }
+.tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+table { border-collapse:collapse; width:100%; font-size:13.5px; min-width:760px; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { color:var(--mut); font-weight:600; background:#0f1319; position:sticky; top:0; }
+td.num { text-align:right; font-family:Consolas,monospace; }
+.pass { color:var(--ok); } .fail { color:var(--bad); } .err { color:var(--mut); }
+.pager { display:flex; gap:10px; align-items:center; margin-top:12px; color:var(--mut); font-size:14px; }
+button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:7px 14px; font:inherit; font-size:14px; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+.steps .card b { color:var(--fsl); }
+footer { margin-top:48px; color:var(--mut); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Handoff · built on Flagsmith Experimentation</div>
+  <h1>Prompt or Agent Skill? <em>It depends on the model.</em></h1>
+  <p class="lede" id="lede"></p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<h2>Every experiment</h2>
+<p class="sub">Each card is one Flagsmith experiment. Bars show the share of trials where an automated grader confirmed a correctly wired A/B test. The thin white line is the 95% credible interval.</p>
+<div class="grid" id="cards"></div>
+
+<h2>How one trial works</h2>
+<div class="steps">
+  <div class="card"><b>1. Flagsmith assigns</b><p>One GitHub Actions job is one trial. The runner asks a Flagsmith flag which handoff to use.</p></div>
+  <div class="card"><b>2. An agent builds</b><p>A real coding agent adds an A/B test to a React, Node or Python app, with only that handoff.</p></div>
+  <div class="card"><b>3. A grader checks</b><p>The grader starts the app, clicks as a visitor does, and reads the real Flagsmith traffic.</p></div>
+  <div class="card"><b>4. Flagsmith decides</b><p>A pass sends the event <code>integration_verified</code>. Flagsmith computes the result.</p></div>
+</div>
+
+<h2>Every trial</h2>
+<p class="sub">Filter the full log. Each row links to the GitHub Actions run that produced it.</p>
+<div class="controls">
+  <select id="fexp"></select>
+  <select id="farm"><option value="">All arms</option><option value="prompt">Official prompt</option><option value="skill_v1">Skill v1</option><option value="skill_v2">Skill v2</option></select>
+  <select id="fstack"><option value="">All stacks</option><option>react</option><option>node</option><option>python</option></select>
+  <select id="fres"><option value="">All results</option><option value="1">Passed</option><option value="0">Failed</option><option value="2">Provider error</option></select>
+  <input id="fq" placeholder="Trial id" size="16">
+</div>
+<div class="tablewrap"><table><thead><tr><th>Trial</th><th>Experiment</th><th>Arm</th><th>Stack</th><th>Result</th><th>First failed check</th><th>Turns</th><th>Tokens (M)</th><th>Minutes</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><button id="prev">Previous</button><span id="pinfo"></span><button id="next">Next</button></div>
+
+<footer>
+  <p>Source, data and the pre-registration: <a id="repo"></a>. Numbers on this page are generated from the committed trial log by <code>analysis/site.py</code>. In the exploratory runs, trials that ended in a model-provider error are listed in the table and are not counted in the pass rates.</p>
+</footer>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const E = DATA.experiments, T = DATA.trials, byKey = Object.fromEntries(E.map(e => [e.key, e]));
+const COL = {prompt: 'var(--fs)', skill_v1: 'var(--v1)', skill_v2: 'var(--v2)'}, LAB = {prompt: 'Official prompt', skill_v1: 'Skill v1', skill_v2: 'Skill v2'};
+const pc = x => (100 * x).toFixed(1) + '%';
+const done = T.filter(t => t[4] !== 2).length;
+const rate = (k, a) => { const x = (byKey[k] || {arms: []}).arms.find(r => r.arm === a); return x ? pc(x.rate) : null; };
+document.getElementById('lede').textContent =
+  `The same task was given to a coding agent in ${E.length} Flagsmith experiments. On MiniMax M3.1 Flash the official prompt won (${rate('primary', 'prompt')} against ${rate('primary', 'skill_v1')}). ` +
+  `On MiniMax M2.7 the prompt passed ${rate('minimax27', 'prompt')} of trials and skill v2 passed ${rate('minimax27', 'skill_v2')}. On DeepSeek V4 Flash every arm passed above 90%.`;
+document.getElementById('stats').innerHTML = [[done.toLocaleString('en'), 'completed agent trials'], [E.length, 'Flagsmith experiments'], [new Set(E.map(e => e.model)).size, 'models'], [3, 'app stacks: React, Node, Python']]
+  .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('cards').innerHTML = E.map(e => `<div class="card"><div class="meta">${e.kind} · Flagsmith experiment ${e.fs}</div><h3>${e.title}</h3><div class="model">${e.model}</div>` +
+  e.arms.map(a => `<div class="row"><div class="lab"><span>${a.label}</span><span>${a.pass} / ${a.n} · <b style="color:var(--ink)">${pc(a.rate)}</b></span></div><div class="track"><div class="fill" data-w="${Math.max(a.rate * 100, 1)}" style="background:${COL[a.arm]}"></div><div class="ci" style="left:${a.lo * 100}%;width:${(a.hi - a.lo) * 100}%"></div></div></div>`).join('') +
+  `<div class="diff">` + e.diffs.map(d => `<div class="${d.lo > 0 || d.hi < 0 ? 'clear' : ''}"><span>${d.label}</span><span>${d.mean >= 0 ? '+' : ''}${(100 * d.mean).toFixed(1)} points [${(100 * d.lo).toFixed(1)}, ${(100 * d.hi).toFixed(1)}]</span></div>`).join('') + `</div>` +
+  (e.arms.some(a => a.errors) ? `<div class="note">${e.arms.reduce((s, a) => s + a.errors, 0)} more trials ended in a provider error and are not counted.</div>` : '') + `</div>`).join('');
+requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'), 80));
+const fexp = document.getElementById('fexp');
+fexp.innerHTML = '<option value="">All experiments</option>' + E.map(e => `<option value="${e.key}">${e.title}</option>`).join('');
+let page = 0; const PER = 25;
+function draw() {
+  const q = document.getElementById('fq').value.trim(), fe = fexp.value, fa = document.getElementById('farm').value, fs = document.getElementById('fstack').value, fr = document.getElementById('fres').value;
+  const rows = T.filter(t => (!fe || t[1] === fe) && (!fa || t[2] === fa) && (!fs || t[3] === fs) && (fr === '' || String(t[4]) === fr) && (!q || t[0].includes(q)));
+  const pages = Math.max(1, Math.ceil(rows.length / PER)); page = Math.min(page, pages - 1);
+  document.getElementById('rows').innerHTML = rows.slice(page * PER, page * PER + PER).map(t =>
+    `<tr><td>${t[9] ? `<a href="${DATA.repo}/actions/runs/${t[9]}" target="_blank" rel="noopener">${t[0]}</a>` : t[0]}</td><td>${byKey[t[1]].title}</td><td>${LAB[t[2]]}</td><td>${t[3]}</td>` +
+    `<td class="${['fail', 'pass', 'err'][t[4]]}">${['Failed', 'Passed', 'Provider error'][t[4]]}</td><td>${t[8]}</td><td class="num">${t[5]}</td><td class="num">${t[6].toFixed(2)}</td><td class="num">${t[7].toFixed(1)}</td></tr>`).join('');
+  document.getElementById('pinfo').textContent = `${rows.length.toLocaleString('en')} trials · page ${page + 1} of ${pages}`;
+  document.getElementById('prev').disabled = page === 0; document.getElementById('next').disabled = page >= pages - 1;
+}
+for (const id of ['fexp', 'farm', 'fstack', 'fres', 'fq']) document.getElementById(id).addEventListener('input', () => { page = 0; draw(); });
+document.getElementById('prev').onclick = () => { page--; draw(); }; document.getElementById('next').onclick = () => { page++; draw(); };
+const r = document.getElementById('repo'); r.href = DATA.repo; r.textContent = DATA.repo.replace('https://', '');
+draw();
+</script>
+</body>
+</html>

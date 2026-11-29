@@ -21,7 +21,7 @@
 python -m runner --dry-run --scripted-agent-apply-reference --trial-id trial-readme-1 --out-dir out   # one full trial, no credentials
 ```
 
-<p align="center"><a href="https://youtu.be/DUvWRhDo1io"><b>▶ Watch the 3-minute video</b></a> · <a href="https://github.com/Flagsmith/flagsmith/issues/9170"><b>Findings filed with Flagsmith</b></a> · <a href="RESULTS.md"><b>Results</b></a> · <a href="EXPERIMENT.md"><b>Pre-registration</b></a></p>
+<p align="center"><a href="https://youtu.be/DUvWRhDo1io"><b>▶ Watch the 3-minute video</b></a> · <a href="https://github.com/Flagsmith/flagsmith/issues/9170"><b>Findings filed with Flagsmith</b></a> · <a href="https://vivekyarra.github.io/prompt-vs-skill/"><b>Live results site</b></a> · <a href="RESULTS.md"><b>Results</b></a> · <a href="EXPERIMENT.md"><b>Pre-registration</b></a></p>
 
 ---
 
@@ -46,6 +46,14 @@ Handoff answers that with a real experiment: **440 real agent runs, two Flagsmit
 | 🚀 **Ships the winner with the same flag** | The experiment is completed in Flagsmith and the winning handoff is rolled out to everyone. No redeploy. |
 | 🛠️ **Gives you the grader** | The same judge is a 60-second wiring check for any web app, from the command line or in CI. |
 
+## The answer
+
+**It depends on the model, and the data shows why.**
+
+Flagsmith's setup prompt has no SDK code. It tells the agent to read the docs for it. In the pre-registered experiment on MiniMax M3.1 Flash, that worked and the prompt won. On MiniMax M2.7 it did not work: no prompt-arm trial opened the docs page, the agent wrote the SDK calls from memory, and the prompt passed 5/110 trials. A skill that carries the key lines inline passed 31/101 on the same model, and also leads on DeepSeek V4 Flash (100/103 against 83/92). In both of those experiments Flagsmith names `skill_v2` the winning variation.
+
+**Recommendation for Flagsmith: ship a skill next to the prompt, or put the SDK lines in the prompt.** The evidence and four small proposed changes are in [docs/minimax-m27-failures.md](docs/minimax-m27-failures.md).
+
 ## Results
 
 We pre-registered that the Agent Skill would win. **In the pre-registered run, Flagsmith picked the official prompt.** A full replication points the same way with a smaller gap.
@@ -60,13 +68,23 @@ We pre-registered that the Agent Skill would win. **In the pre-registered run, F
 <img src="assets/flagsmith-results-1142.png" alt="Flagsmith results page for experiment 1142: control ahead, lift -4.5%, credible interval includes zero" width="49%">
 </p>
 
+**Three more Flagsmith experiments on other models** (exploratory, declared in `EXPERIMENT.md` before their trials, completed trials shown):
+
+| `integration_verified` | Official prompt | Skill v1 | Skill v2 | Flagsmith's verdict |
+|---|---|---|---|---|
+| **MiniMax M2.7** · experiment 2165 | 5/110 (4.5%) | 27/119 (22.7%) | **31/101** (30.7%) | Winning variation `skill_v2` · 97% chance to be best |
+| **DeepSeek V4 Flash** · experiment 2104 | 83/92 (90.2%) | 93/99 (93.9%) | **100/103** (97.1%) | Winning variation `skill_v2` · 99% chance to be best |
+| **DeepSeek V4 Flash**, two arms · experiment 2088 | 26/29 (89.7%) | not in this run | 10/11 (90.9%) | No difference visible at this size |
+
+Flagsmith's pass counts match our log in all three. Details, intervals and notes: [docs/exploratory-runs.md](docs/exploratory-runs.md).
+
 **How to read it.** The decision rule was fixed before the first trial: at least 95% win probability and a credible interval that excludes zero. The primary run meets it, so the decision rests on the primary. The replication's interval includes zero, so by the same rule it is inconclusive on its own, and we report it that way ([why the gap shrank](docs/replication-gap.md)).
 
 **What the experiment found**
 
 - **One import explains most of the gap.** Ten of the skill's misses are the same thing: in React, the agent imported the browser SDK the wrong way, so the page looked right and no event left the browser. The official prompt sends the agent to the Flagsmith docs page that shows the correct import.
 - **The skill is the cheaper handoff.** It used 38% fewer tokens per trial (2.79M against 4.50M), 24% fewer turns and finished 28% faster.
-- **The fix is ready.** [Skill v2](skill/flagsmith-ab-test-v2/SKILL.md) adds the exact import for each runtime and takes the agent through the whole job with the Flagsmith CLI: create the flag, the metric and the experiment, wire the SDK, verify, read the results, ask a person, ship the winner. It is written and not yet measured as an experiment arm.
+- **The fix is ready.** [Skill v2](skill/flagsmith-ab-test-v2/SKILL.md) adds the exact import for each runtime and takes the agent through the whole job with the Flagsmith CLI: create the flag, the metric and the experiment, wire the SDK, verify, read the results, ask a person, ship the winner. It then ran as an arm in three more Flagsmith experiments, where it leads skill v1 on both models (table above).
 - **Flagsmith has the findings.** Six concrete suggestions for the setup prompt and docs are filed as [Flagsmith/flagsmith#9170](https://github.com/Flagsmith/flagsmith/issues/9170).
 
 Every number, both runs and the full analysis: [RESULTS.md](RESULTS.md).
@@ -214,6 +232,8 @@ EXPERIMENT.md  pre-registration        RESULTS.md  generated results
 
 **Evidence**
 
+- [Exploratory runs](docs/exploratory-runs.md): three-arm experiments on MiniMax M2.7 and DeepSeek V4 Flash
+- [Why the prompt fails on MiniMax M2.7](docs/minimax-m27-failures.md): causes with counts, and proposed changes for Flagsmith
 - [Failure labels](docs/failure-labels.md): every failed trial and its cause
 - [Blind audit](docs/blind-audit.md): 24 passing diffs reviewed with the arm hidden
 - [Regrade](docs/regrade.md): all saved diffs regraded with the final grader

@@ -1,0 +1,186 @@
+{
+ "as_of": "2026-11-29T10:34:02.714901Z",
+ "environment": "Development",
+ "experiment": {
+  "ended_at": null,
+  "id": 2104,
+  "name": "Handoff three arm DeepSeek",
+  "rollout_decision": null,
+  "started_at": "2026-11-29T06:28:20.930800Z",
+  "status": "running"
+ },
+ "fresh": true,
+ "results": {
+  "results": {
+   "as_of": "2026-11-29T10:34:02.714901Z",
+   "is_final": false,
+   "last_error_at": null,
+   "payload": {
+    "exposures_timeseries": {
+     "granularity": "hour",
+     "points": [
+      {
+       "bucket": "2026-11-29T06:00:00+00:00",
+       "new_identities": {
+        "control": 20,
+        "skill_v1": 15,
+        "skill_v2": 16
+       }
+      },
+      {
+       "bucket": "2026-11-29T07:00:00+00:00",
+       "new_identities": {
+        "control": 25,
+        "skill_v1": 27,
+        "skill_v2": 33
+       }
+      },
+      {
+       "bucket": "2026-11-29T08:00:00+00:00",
+       "new_identities": {
+        "control": 44,
+        "skill_v1": 37,
+        "skill_v2": 42
+       }
+      },
+      {
+       "bucket": "2026-11-29T09:00:00+00:00",
+       "new_identities": {
+        "control": 12,
+        "skill_v1": 18,
+        "skill_v2": 15
+       }
+      },
+      {
+       "bucket": "2026-11-29T10:00:00+00:00",
+       "new_identities": {
+        "control": 6,
+        "skill_v1": 8,
+        "skill_v2": 4
+       }
+      }
+     ]
+    },
+    "metrics": [
+     {
+      "conversions_timeseries": {
+       "granularity": "hour",
+       "points": [
+        {
+         "bucket": "2026-11-29T06:00:00+00:00",
+         "converted_identities": {
+          "control": 11,
+          "skill_v1": 9,
+          "skill_v2": 7
+         }
+        },
+        {
+         "bucket": "2026-11-29T07:00:00+00:00",
+         "converted_identities": {
+          "control": 24,
+          "skill_v1": 29,
+          "skill_v2": 28
+         }
+        },
+        {
+         "bucket": "2026-11-29T08:00:00+00:00",
+         "converted_identities": {
+          "control": 31,
+          "skill_v1": 28,
+          "skill_v2": 40
+         }
+        },
+        {
+         "bucket": "2026-11-29T09:00:00+00:00",
+         "converted_identities": {
+          "control": 11,
+          "skill_v1": 16,
+          "skill_v2": 17
+         }
+        },
+        {
+         "bucket": "2026-11-29T10:00:00+00:00",
+         "converted_identities": {
+          "control": 6,
+          "skill_v1": 11,
+          "skill_v2": 8
+         }
+        }
+       ]
+      },
+      "inference": {
+       "skill_v1": {
+        "chance_to_win": 0.97567623455015,
+        "ci_high": 0.28280700487216903,
+        "ci_low": 0.0008418763670735852,
+        "lift": 0.14182444061962132
+       },
+       "skill_v2": {
+        "chance_to_win": 0.9924554287788241,
+        "ci_high": 0.3106454614697588,
+        "ci_low": 0.03327567763210321,
+        "lift": 0.171960569550931
+       }
+      },
+      "metric_id": 744,
+      "variants": {
+       "control": {
+        "n": 107,
+        "sum": 83.0,
+        "sum_squares": 83.0
+       },
+       "skill_v1": {
+        "n": 105,
+        "sum": 93.0,
+        "sum_squares": 93.0
+       },
+       "skill_v2": {
+        "n": 110,
+        "sum": 100.0,
+        "sum_squares": 100.0
+       }
+      }
+     },
+     {
+      "conversions_timeseries": {
+       "granularity": "hour",
+       "points": []
+      },
+      "inference": {
+       "skill_v1": null,
+       "skill_v2": null
+      },
+      "metric_id": 745,
+      "variants": {
+       "control": {
+        "n": 107,
+        "sum": 0.0,
+        "sum_squares": 0.0
+       },
+       "skill_v1": {
+        "n": 105,
+        "sum": 0.0,
+        "sum_squares": 0.0
+       },
+       "skill_v2": {
+        "n": 110,
+        "sum": 0.0,
+        "sum_squares": 0.0
+       }
+      }
+     }
+    ],
+    "srm_p_value": null
+   },
+   "refresh_requested_at": "2026-11-29T10:34:02.344533Z"
+  }
+ },
+ "snapshot_utc": "2026-11-29T10:34:26Z",
+ "warehouse": [
+  {
+   "status": "created",
+   "total_events_received": 1282,
+   "unique_events_count": 3
+  }
+ ]
+}

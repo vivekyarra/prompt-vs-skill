@@ -212,6 +212,16 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-28 (submission tidy-up) | this commit | Appended this row only. The grader change history this file cites as `docs/grader.md` now lives, unchanged, in `docs/grader-design-notes.md`; `docs/grader.md` is a shorter user guide. Process notes (`docs/followup-runbook.md`, `docs/BLOCKERS.md`) are kept on the [`archive/full-record`](https://github.com/vivekyarra/prompt-vs-skill/tree/archive/full-record/docs) branch. No hypothesis, metric, rule or result changed. | documentation move |
 | 2026-11-28 (follow-up amendment) | this commit | Appended the section "Amendment: the skill v2 follow-up runs after the stop line" at the end of this file, before any follow-up trial. No existing line was edited. | amendment |
 | 2026-11-28 (follow-up stopped) | this commit | Appended the section "Record: skill v2 follow-up stopped at 10 records" at the end of this file. No existing line was edited. | record |
+| 2026-11-29 (second follow-up run and second-model run) | this commit | Appended the section "Amendment: skill v2 follow-up, second run, and an exploratory second-model run" at the end of this file, before any trial of either run. No existing line was edited. | amendment |
+| 2026-11-29 (three-arm run) | this commit | Appended the section "Amendment: Run C, an exploratory three-arm run on DeepSeek" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Run A not run; Run D declared) | this commit | Appended "Record: Run A was not run" and "Amendment: Run D, a second block of the three-arm run" at the end of this file, before any Run D trial. No existing line was edited. | record and amendment |
+| 2026-11-29 (Runs E to I declared) | this commit | Appended "Amendment: Runs E to I, five further blocks of the three-arm run" at the end of this file, before any trial of those runs. No existing line was edited. | amendment |
+| 2026-11-29 (Run J declared) | this commit | Appended "Amendment: Run J, a three-arm run on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Run J time limit) | this commit | Appended "Amendment: Run J time limit moved to 13:00 UTC" at the end of this file, while Run J was running and before any of its records was read. No existing line was edited. | amendment |
+| 2026-11-29 (Run B finished) | this commit | Appended "Record: Run B finished" at the end of this file. No existing line was edited. | record |
+| 2026-11-29 (replacement trials) | this commit | Appended "Amendment: replacement trials for provider errors in the three-arm runs" at the end of this file, after the declared trials and before any replacement trial. No existing line was edited. | amendment |
+| 2026-11-29 (Run K declared) | this commit | Appended "Amendment: Run K, a confirmation run of Run J on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Runs C to J finished) | this commit | Appended "Record: Runs C to J finished, with replacement trials" at the end of this file. No existing line was edited. | record |
 
 ### Comparison with the frozen commit
 
@@ -284,4 +294,106 @@ Appended after the run; the declaration and the amendment above are unchanged. E
 - **Closed out:** experiment 1794 was completed on 2026-11-28T21:30:41Z with rollout decision `control` (ops run 46191926143); 5 fresh identities all returned `prompt`. This restores the pre-registered primary decision on the flag and is not a verdict on the follow-up.
 - **Also run, in Development only, with local assignment and no Flagsmith exposure:** a 4-trial pilot of `deepseek-ai/DeepSeek-V4.1-Flash-1017` (`trials` run 46190282074), to see whether a second model can do the task under the same agent. 4 of 4 passed (skill v1 arm 3, prompt arm 1). It is a feasibility check, not an experiment, and is not in `data/`.
 - **Status:** skill v2 remains not measured. The primary result and the replication are unaffected.
+
+## Amendment: skill v2 follow-up, second run, and an exploratory second-model run (2026-11-29)
+
+Appended before any trial of either run. Both are exploratory, are never pooled with the primary, the replication or each other, and cannot change the pre-registered result.
+
+**Why a second run.** The follow-up declared above stopped at 10 of 110 records when the model provider's budget ran out (see "Record: skill v2 follow-up stopped at 10 records"). Experiment 1794 is completed and cannot be resumed. Those 10 records stay in `data/followup.jsonl` and are not reused.
+
+**Run A: skill v2 follow-up, second run (Production).**
+- Same question, arms, agent, limits, brief, apps, skill tree (`274b7bef8135`) and grader tree (`814c52706be0`) as the follow-up declaration and its amendment.
+- Model: MiniMax-M3.1-Flash, the model of the primary and the replication. It is served by a different provider this time (NVIDIA API, model id `minimaxai/minimax-m3.1-flash`) because the original provider account has no balance. The provider change is the only difference from the declared follow-up.
+- A new Flagsmith experiment on `onboarding_method`, named 'Handoff: Skill v2 run 2', 50/50, stage `followup`. N = 110 records in total, runner errors included, no top-up batches, no early stop on a result.
+- Records go to `data/followup_run2.jsonl`. Decision rule N/A; the two pass rates, their intervals and the failure causes are reported.
+
+**Run B: second model, DeepSeek (Development environment).**
+- Question: does the official prompt versus skill v2 comparison look the same on a second model? Arms: official prompt (control) and skill v2 (tree `274b7bef8135`). Same agent (OpenCode 1.19.6), brief, apps, limits and grader tree (`814c52706be0`).
+- Model: `deepseek-ai/DeepSeek-V4-Flash-0731`, served by Dahl. A 4-trial pilot with local assignment (`trials` run 46230163506, not counted) showed about 2 million tokens per trial; the available token grant covers about 45 trials.
+- It runs in the **Development** environment of the same Flagsmith project so that it can run at the same time as Run A: its own experiment on that environment's `onboarding_method`, named 'Handoff DeepSeek skill v2', 50/50. N = 40 records in total, runner errors included. If the token grant runs out first, the run stops and is reported with the number it reached.
+- Records go to `data/deepseek_skill_v2.jsonl`. With about 20 trials per arm this run can only show a large difference; it is reported with intervals and no verdict.
+
+**Both runs.** After the last trial of each run, a Flagsmith snapshot is taken, the experiment is completed and the flag in that environment is returned to `prompt`.
+
+## Amendment: Run C, an exploratory three-arm run on DeepSeek (2026-11-29)
+
+Appended before any trial of Run C. Exploratory, never pooled with any other run, and it cannot change the pre-registered result.
+
+- **Question:** on a second model, how do skill v1 and skill v2 each compare with the official prompt?
+- **Arms:** official prompt (control), skill v1 (tree `eb5aa00e5679`, the skill measured in the primary) and skill v2 (tree `274b7bef8135`). Equal thirds.
+- **Model and agent:** `deepseek-ai/DeepSeek-V4-Flash-0731` served by Dahl, OpenCode 1.19.6. Same brief, apps, limits and grader tree (`814c52706be0`) as Runs A and B.
+- **Flagsmith:** its own flag `onboarding_method_three_arm` (multivariate: control `prompt`, variations `skill_v1` and `skill_v2`) and its own experiment 'Handoff three arm DeepSeek', in the Development environment so that it runs beside Runs A and B. `onboarding_method` is not touched.
+- **Code:** three-arm support is on the branch `feat/three-arm` (pull request 37); trials are dispatched from that branch, and `repo_sha` in each record names the commit. Two-arm behaviour is unchanged.
+- **Size:** N = 42 records in total (about 14 per arm), stage `threearm`, runner errors included. The size is set by the token grant available (about 2 million tokens per trial). If the grant runs out first, the run stops and is reported with the number it reached.
+- **Reporting:** counts and intervals per arm, prompt against each skill arm, and skill v1 against skill v2 from our own log. With about 14 trials per arm this run can only show a large difference; no verdict is drawn. Records go to `data/three_arm_deepseek.jsonl`.
+
+### Record: Run A was not run (2026-11-29)
+
+Appended. Before any Run A trial, a 4-trial pilot with local assignment (`trials` run 46231426070, Development, not counted) tested MiniMax-M3.1-Flash through the NVIDIA API. All four trials hit the 30-minute wall-clock limit after 40 to 72 turns; three failed because the agent had not finished. The provider is too slow for this task, so a run there would measure provider speed and could not be compared with the primary. Run A was therefore not dispatched: experiment 2089 'Handoff: Skill v2 run 2' has no exposures and was completed on 2026-11-29T06:31:53Z with rollout decision `control` (ops run 46233869419; 5 fresh identities returned `prompt`). Skill v2 remains not measured on MiniMax-M3.1-Flash.
+
+## Amendment: Run D, a second block of the three-arm run (2026-11-29)
+
+Appended before any trial of Run D. Same design as Run C in every respect (arms, model `deepseek-ai/DeepSeek-V4-Flash-0731` through Dahl, agent, brief, apps, limits, grader tree, flag `onboarding_method_three_arm`, experiment 'Handoff three arm DeepSeek', code branch), with a separate token grant. N = 42 further records, stage `threearm`, runner errors included; it stops early only if its token grant runs out. It was decided before any Run C result was read. Run C and Run D share one Flagsmith experiment, so Flagsmith reports them together; our own log reports each block (by `trials` run id) and both together. Exploratory, no verdict.
+
+## Amendment: Runs E to I, five further blocks of the three-arm run (2026-11-29)
+
+Appended before any trial of Runs E to I. Same design as Runs C and D in every respect (arms, model, agent, brief, apps, limits, grader tree, flag, Flagsmith experiment 2104, code branch); each block has its own token grant and N = 42 records, so the three-arm run has a target of 294 records in total, about 98 per arm. A block stops early only if its token grant runs out, and is then reported with the number it reached.
+
+What was known when this was decided: the first three Run C records (all in the `skill_v1` arm, all passed) and Flagsmith's exposure counts for 8 identities (control 3, skill_v1 4, skill_v2 1). No comparison between arms was available. The reason for the larger size is that more token grants became available, not any result. Exploratory, never pooled with the primary or the replication, no verdict.
+
+## Amendment: Run J, a three-arm run on MiniMax M2.7, the same model family as the primary (2026-11-29)
+
+Appended before any trial of Run J. Exploratory, never pooled with any other run, and it cannot change the pre-registered result.
+
+- **Why:** the skill v2 follow-up on the primary model (MiniMax M3.1 Flash) stopped at 10 records and Run A was not run, because no working access to that model remained. Run J asks the same question on the nearest model we can reach, `MiniMaxAI/MiniMax-M2.7` through Dahl (`https://inference.dahl.global/v1`). It is a different model from the primary, so it does not complete the stopped follow-up; it is a separate same-family run and is reported as that.
+- **Arms:** `prompt` (control), `skill_v1` (`skill/flagsmith-ab-test`), `skill_v2` (`skill/flagsmith-ab-test-v2`), one third each, assigned by Flagsmith.
+- **Flagsmith:** its own flag `onboarding_method_three_arm_minimax` and its own experiment 'Handoff three arm MiniMax M2.7' in the Development environment. `onboarding_method` and `onboarding_method_three_arm` are not touched.
+- **Everything else** (agent, brief, apps, limits, grader tree, metrics, code branch `feat/three-arm`, stage `threearm`) is the same as Run C.
+- **Size:** N = 330 records, about 110 per arm, in five blocks of 66, each block on its own token grant. Runner errors are included. A block stops early only if its token grant runs out or at 10:30 UTC on 2026-11-29, and is then reported with the number it reached.
+- **Records:** `data/three_arm_minimax.jsonl`.
+- **Comparisons reported:** each skill arm against the prompt arm, and skill v2 against skill v1, with intervals. No verdict.
+
+What was known when this was decided: a pilot of 4 trials with local assignment on this model (trials run 46235008406), of which three records had been read: one skill-arm trial passed and two prompt-arm trials failed, each in about two minutes with no runner error. Pilot records are not part of Run J.
+
+## Amendment: Run J time limit moved to 13:00 UTC (2026-11-29)
+
+Appended while Run J was running. The stop time of Run J moves from 10:30 UTC to 13:00 UTC on 2026-11-29, so that all 330 declared trials can finish; the size and everything else stay as declared. The reason is throughput: GitHub ran fewer jobs in parallel than expected. No Run J record had been read when this was decided; only job counts (finished, queued, failed) were known. Runs B to I have no time limit and are not changed.
+
+## Record: Run B finished (2026-11-29)
+
+Run B (prompt against skill v2 on DeepSeek V4 Flash, Flagsmith experiment 2088, Development) ran all 40 declared trials in `trials` run 46232273550, with no runner error and no limit hit. Records: `data/deepseek_skill_v2.jsonl`. Flagsmith results snapshot: `data/flagsmith_deepseek_skill_v2_results.json` (ops run 46242694728, as of 2026-11-29T08:32:11Z).
+
+- Our log: prompt 26 of 29 passed, skill v2 10 of 11 passed. Flagsmith: control n = 29, sum = 26; skill n = 11, sum = 10. The two agree.
+- Sample ratio: 29 to 11 against a 50/50 flag (chi-square 8.10, p = 0.0044). This is a sample ratio mismatch and is reported with the run. We did not find its cause.
+- Experiment 2088 was completed with rollout decision control at 2026-11-29T08:33:19Z (ops run 46243118536); five fresh identities then all received `prompt`.
+- Exploratory, no verdict, never pooled.
+
+## Amendment: replacement trials for provider errors in the three-arm runs (2026-11-29)
+
+Appended after the declared trials of Runs C to J had finished and their records had been read, and before any replacement trial.
+
+- **What happened:** 28 of the 294 DeepSeek records and 12 of the 330 MiniMax M2.7 records are runner errors caused by the model provider (Dahl): "all hosts are at capacity" (13), "too many parallel requests for this API key" (7), and reply streams that ended mid-task (20). In these trials the agent did not get to finish, so they carry no information about the handoff.
+- **Change:** each such record is replaced by one new trial in the same Flagsmith experiment (28 on DeepSeek in experiment 2104, 12 on MiniMax M2.7 in experiment 2165), with the same configuration and a fresh Flagsmith assignment. A replacement that again ends in a provider error is replaced once more, until 11:15 UTC on 2026-11-29. The results tables report completed trials; the provider-error records stay in the data files and are counted in a note.
+- **Limits of this change:** it was decided after the results were known, so it is a deviation from "runner errors are included", and both views are reported. Flagsmith counted the provider-error trials as exposures without a conversion, so Flagsmith's totals are larger than the completed-trial tables by exactly those records. Replacement arms are assigned by Flagsmith, not matched to the arm of the lost trial.
+- **Known when decided:** completed trials on DeepSeek: prompt 77 of 84, skill v1 81 of 87, skill v2 92 of 95. On MiniMax M2.7: prompt 4 of 106, skill v1 27 of 117, skill v2 31 of 95.
+
+## Amendment: Run K, a confirmation run of Run J on MiniMax M2.7 (2026-11-29)
+
+Appended before any trial of Run K. Exploratory, analysed on its own, never pooled with the primary or the replication.
+
+- **Why:** Run J showed a large gap between the arms on MiniMax M2.7. Run K repeats Run J as a separate Flagsmith experiment to see whether that gap appears again. It was decided after the Run J results were read (completed trials: prompt 4 of 106, skill v1 27 of 117, skill v2 31 of 95), so it is a confirmation of a result we had seen, and it is reported as that.
+- **Design:** identical to Run J (arms, model `MiniMaxAI/MiniMax-M2.7` through Dahl, agent, brief, apps, limits, grader tree, metrics, stage `threearm`), code from `main`.
+- **Flagsmith:** its own flag `onboarding_method_three_arm_minimax_2` and its own experiment 'Handoff three arm MiniMax M2.7 confirmation' in the Development environment.
+- **Size:** N = 330 records in five blocks of 66. It stops at 11:45 UTC on 2026-11-29 or when a token grant runs out, and is then reported with the number it reached. Trials that end in a provider error are not replaced; they are counted in a note, as in Run J.
+- **Records:** `data/three_arm_minimax_confirmation.jsonl`.
+- **What would count as confirmed:** in Run K alone, each skill arm has a higher pass rate than the prompt arm with a 95% credible interval on the difference that excludes zero. Anything else is reported as not confirmed.
+
+## Record: Runs C to J finished, with replacement trials (2026-11-29)
+
+- **Runs C to I (DeepSeek V4 Flash, Flagsmith experiment 2104):** all 294 declared trials ran; 28 ended in a provider error and all 28 replacement trials completed. `data/three_arm_deepseek.jsonl` holds 322 records, 294 of them completed trials. Completed trials: prompt 83 of 92, skill v1 93 of 99, skill v2 100 of 103. Flagsmith snapshot `data/flagsmith_three_arm_deepseek_results.json` (ops run 46252924723, as of 2026-11-29T10:34:02Z): control n = 107, sum = 83; skill_v1 n = 105, sum = 93; skill_v2 n = 110, sum = 100; chance to win skill_v2 0.992, skill_v1 0.976. The pass counts agree with our log; the exposure counts are the completed trials plus the provider-error trials. The experiment was completed with rollout decision control (ops run 46253136599), as declared for an exploratory run with no verdict.
+- **Run J (MiniMax M2.7, Flagsmith experiment 2165):** all 330 declared trials ran; 12 ended in a provider error; of the 12 replacements one ended in a provider error and was replaced once more. `data/three_arm_minimax.jsonl` holds 343 records, 330 of them completed trials. Completed trials: prompt 5 of 110, skill v1 27 of 119, skill v2 31 of 101. Flagsmith snapshot `data/flagsmith_three_arm_minimax_results.json` (ops run 46253837368, as of 2026-11-29T10:48:25Z): control n = 114, sum = 5; skill_v1 n = 124, sum = 27; skill_v2 n = 105, sum = 31; chance to win skill_v2 0.967, skill_v1 0.955. The pass counts agree with our log. The experiment was completed with rollout decision control (ops run 46254438764). Run J finished before its first time limit; the later limit was not needed.
+- **Replacement runs:** `trials` runs 46249669147 and 46249677505 (DeepSeek), 46249686051, 46249694444, 46249702419 and 46252912589 (MiniMax M2.7).
+- **A pilot that is not part of any run:** 4 trials each on GLM 5.3 Flash (run 46235000504) and MiniMax M2.7 (run 46235008406) with local assignment. GLM was not taken further because trials took 18 to 30 minutes.
+- **Failure analysis for Run J:** `docs/minimax-m27-failures.md`, written after the results and exploratory.
+- All of this is exploratory and is never pooled with the primary result or the replication. Report: `docs/exploratory-runs.md`.
 
