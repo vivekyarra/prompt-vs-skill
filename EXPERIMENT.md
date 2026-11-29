@@ -225,6 +225,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Run K time limit) | this commit | Appended "Amendment: Run K runs to its last trial" at the end of this file, before the declared stop time and before any Run K record was read. No existing line was edited. | amendment |
 | 2026-11-29 (Run K finished) | this commit | Appended "Record: Run K finished" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (Run L declared) | this commit | Appended "Amendment: Run L, a three-arm run on DeepSeek with a tight token budget" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Run L stopped) | this commit | Appended "Record: Run L stopped" at the end of this file. No existing line was edited. | record |
 
 ### Comparison with the frozen commit
 
@@ -424,4 +425,8 @@ Appended before any trial of Run L. Exploratory, analysed on its own, never pool
 - **Size:** N = 90 records in three blocks of 30. It stops at 16:45 UTC on 2026-11-29 or when a token grant runs out. Provider-error trials are not replaced; they are counted in a note.
 - **Records:** `data/three_arm_deepseek_budget.jsonl`.
 - **Reported:** per arm, the share of trials that went over budget and the pass rate, with intervals. No verdict.
+
+## Record: Run L stopped (2026-11-29)
+
+Run L (tight token budget on DeepSeek, Flagsmith experiment 3036) was stopped at about 15:38 UTC, before its declared size, because the model provider was ending most replies mid-task. 40 records exist in `data/three_arm_deepseek_budget.jsonl` (`trials` runs 46277201733, 46277216547, 46277231679): 21 completed trials and 19 provider errors. Of the completed trials all 21 passed; the guardrail `over_budget` fired in 2 of 6 prompt trials, 1 of 8 skill v1 trials and 2 of 7 skill v2 trials. The experiment was completed with rollout decision control (ops run 46279656985). The run is too small to support a comparison and is not used in any report.
 

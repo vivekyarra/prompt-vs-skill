@@ -56,10 +56,11 @@ footer { margin-top:48px; color:var(--mut); font-size:14px; }
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">Handoff · built on Flagsmith Experimentation</div>
+  <div class="eyebrow">Handoff · run on Flagsmith · assigned by Flagsmith · decided by Flagsmith</div>
   <h1>Prompt or Agent Skill? <em>It depends on the model.</em></h1>
   <p class="lede" id="lede"></p>
   <div class="stats" id="stats"></div>
+  <p class="lede" style="margin-top:18px;font-size:17px"><b>Recommendation for Flagsmith:</b> put the SDK lines in the setup prompt, or ship a skill next to it. <a href="https://github.com/Flagsmith/flagsmith/issues/9170">Findings filed with Flagsmith</a> · <a href="https://youtu.be/wZujX-w_Mn8">3-minute video</a></p>
 </header>
 
 <h2>Every experiment</h2>
@@ -97,9 +98,10 @@ const COL = {prompt: 'var(--fs)', skill_v1: 'var(--v1)', skill_v2: 'var(--v2)'},
 const pc = x => (100 * x).toFixed(1) + '%';
 const done = T.filter(t => t[4] !== 2).length;
 const rate = (k, a) => { const x = (byKey[k] || {arms: []}).arms.find(r => r.arm === a); return x ? pc(x.rate) : null; };
+const cnt = (k, a) => { const x = (byKey[k] || {arms: []}).arms.find(r => r.arm === a); return x ? `${x.pass} of ${x.n}` : null; };
 document.getElementById('lede').textContent =
-  `The same task was given to a coding agent in ${E.length} Flagsmith experiments. On MiniMax M3.1 Flash the official prompt won (${rate('primary', 'prompt')} against ${rate('primary', 'skill_v1')}). ` +
-  `On MiniMax M2.7 the prompt passed ${rate('minimax27', 'prompt')} of trials and skill v2 passed ${rate('minimax27', 'skill_v2')}. On DeepSeek V4 Flash every arm passed above 90%.`;
+  `Flagsmith's setup prompt works when the agent reads the docs. When it doesn't, it fails: ${cnt('minimax27', 'prompt')} on MiniMax M2.7, against ${cnt('minimax27', 'skill_v2')} for a skill with the code inline. ` +
+  `On MiniMax M3.1 Flash the prompt won (${cnt('primary', 'prompt')} against ${cnt('primary', 'skill_v1')}). On DeepSeek V4 Flash, Flagsmith picks skill v2. Every result below comes from a Flagsmith experiment.`;
 document.getElementById('stats').innerHTML = [[done.toLocaleString('en'), 'completed agent trials'], [E.length, 'Flagsmith experiments'], [new Set(E.map(e => e.model)).size, 'models'], [3, 'app stacks: React, Node, Python']]
   .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
 document.getElementById('cards').innerHTML = E.map(e => `<div class="card"><div class="meta">${e.kind} · Flagsmith experiment ${e.fs}</div><h3>${e.title}</h3><div class="model">${e.model}</div>` +
