@@ -2,9 +2,15 @@
 
 # 🚩 Handoff
 
-### Prompt or Agent Skill? Measure which one gets a coding agent to a working A/B test.
+### Flagsmith's setup prompt works when the agent reads the docs. When it doesn't, it fails: 5 of 110 on MiniMax M2.7, against 31 of 101 for a skill with the code inline.
 
-**Run on Flagsmith. Assigned by Flagsmith. Decided by Flagsmith.**
+**Run on Flagsmith. Assigned by Flagsmith. Decided by Flagsmith.** Six Flagsmith experiments, three models, real coding agents.
+
+<img src="assets/models.svg" alt="Pass rate per handoff on three models: on MiniMax M3.1 Flash the prompt wins 108/108 against 96/112; on DeepSeek V4 Flash skill v2 leads 100/103 against 83/92; on MiniMax M2.7 skill v2 passes 31/101 and the prompt 5/110" width="820">
+
+**Recommendation for Flagsmith: put the SDK lines in the setup prompt, or ship a skill next to it.**
+
+<p align="center"><a href="https://youtu.be/wZujX-w_Mn8"><b>▶ Watch the 3-minute video</b></a> · <a href="https://github.com/Flagsmith/flagsmith/issues/9170"><b>Findings filed with Flagsmith</b></a> · <a href="https://vivekyarra.github.io/prompt-vs-skill/"><b>Live results site</b></a> · <a href="RESULTS.md"><b>Results</b></a> · <a href="EXPERIMENT.md"><b>Pre-registration</b></a></p>
 
 [![CI](https://github.com/vivekyarra/prompt-vs-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/vivekyarra/prompt-vs-skill/actions/workflows/ci.yml)
 [![Grader](https://github.com/vivekyarra/prompt-vs-skill/actions/workflows/grader.yml/badge.svg)](https://github.com/vivekyarra/prompt-vs-skill/actions/workflows/grader.yml)
@@ -13,15 +19,11 @@
 [![Toggle Wars](https://img.shields.io/badge/Toggle%20Wars-Track%2001%20·%20Test%20Something%20Real-f5a623)](https://www.wemakedevs.org/hackathons/flagsmith)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img src="assets/models.svg" alt="Pass rate per handoff on three models: on MiniMax M3.1 Flash the prompt wins 108/108 against 96/112; on DeepSeek V4 Flash skill v2 leads 100/103 against 83/92; on MiniMax M2.7 skill v2 passes 31/101 and the prompt 5/110" width="820">
-
 </div>
 
 ```bash
 python -m runner --dry-run --scripted-agent-apply-reference --trial-id trial-readme-1 --out-dir out   # one full trial, no credentials
 ```
-
-<p align="center"><a href="https://youtu.be/wZujX-w_Mn8"><b>▶ Watch the 3-minute video</b></a> · <a href="https://github.com/Flagsmith/flagsmith/issues/9170"><b>Findings filed with Flagsmith</b></a> · <a href="https://vivekyarra.github.io/prompt-vs-skill/"><b>Live results site</b></a> · <a href="RESULTS.md"><b>Results</b></a> · <a href="EXPERIMENT.md"><b>Pre-registration</b></a></p>
 
 ---
 
@@ -256,6 +258,19 @@ EXPERIMENT.md  pre-registration        RESULTS.md  generated results
 - [Replication gap](docs/replication-gap.md): why the second run's gap is smaller
 - [Fairness](docs/fairness.md): what was held equal between the two handoffs
 - [Flagsmith SDK notes](docs/flagsmith-sdk-notes.md): SDK behaviour verified during the build
+
+## Scope
+
+What this experiment covers, so you can place the result:
+
+- **Models.** Three open-weight models (MiniMax M3.1 Flash, MiniMax M2.7, DeepSeek V4 Flash) with one agent, OpenCode. The trial workflow takes any OpenAI-compatible model as an input, so a run on another model is one dispatch.
+- **Task.** One job, an A/B test on a Join button, on three stacks: React, Node and Python. Other integration jobs are the next experiment.
+- **Judge.** The grader answers the Flagsmith API locally, so it is deterministic and needs no credentials. We replayed 47 trials against real Flagsmith and 46 of 47 verdicts agree ([docs/mock-vs-real.md](docs/mock-vs-real.md)).
+- **Guardrail.** `over_budget` is the pre-registered guardrail, with limits of 220 turns and 12M tokens per trial. The cost comparison (tokens, turns and time per trial) carries the efficiency result.
+- **Python app.** It is a long-running server, so SDK shutdown behaviour is outside this test.
+- **SDK versions.** Agents installed the current SDK at trial time. [docs/replication-gap.md](docs/replication-gap.md) examines what that means for the second run.
+- **Decisions made after data.** Three corrected verdicts and the provider-error replacement trials are reported in both views in [RESULTS.md](RESULTS.md) and [docs/exploratory-runs.md](docs/exploratory-runs.md).
+- **What a pass means.** Checks C1 to C6 test runtime behaviour, not code style. C7 reports a server key in client code.
 
 ## Contributing and security
 
