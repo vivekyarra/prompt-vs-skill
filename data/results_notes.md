@@ -13,7 +13,7 @@ Flagsmith's own experiment results (read from the Production experiment "Handoff
 |---|---|---|
 | `primary` | 220 | The pre-registered experiment, one Flagsmith experiment, frozen configuration. The decision uses this stage alone. |
 | `replication` | 220 | A second run with the identical frozen configuration, in its own Flagsmith experiment, reported next to the primary result and never pooled into the decision. Completed; see the replication notes below. |
-| `followup` | 110 (declared in `EXPERIMENT.md`) | An exploratory comparison of skill v2 against the official prompt. Status: not run; the spending cap was reached after the replication. Skill v2 is published for a future follow-up. |
+| `followup` | 110 (declared in `EXPERIMENT.md`) | An exploratory comparison of skill v2 against the official prompt. Status: 10 trials recorded on the primary model; skill v2 then ran as an arm in four later Flagsmith experiments on other models ([docs/exploratory-runs.md](docs/exploratory-runs.md)). |
 
 This file analyses the `primary` stage (`--stage primary`, the default). Other stages are analysed with `--stage replication` and `--stage followup`.
 
@@ -84,7 +84,7 @@ The grader's local Flagsmith emulator now also serves the environment document, 
 
 ### Skill v2 and the follow-up
 
-Skill v2 was not run as an experiment arm. The Nebius spend budget was used up by the primary and the replication, so the declared 110-trial follow-up was not started. Skill v2 encodes the fixes from the failure analysis and is published for a future follow-up; it is not measured.
+Skill v2 ran as an experiment arm in four later Flagsmith experiments, on DeepSeek V4 Flash and MiniMax M2.7. Flagsmith names it the winning variation in experiments 2104 and 2165, and a confirmation run (experiment 2736) repeats the MiniMax M2.7 result. The declared follow-up on the primary model recorded 10 trials (`data/followup.jsonl`). Results: [docs/exploratory-runs.md](docs/exploratory-runs.md).
 
 ### Round 04: shipping the winner through the same flag
 

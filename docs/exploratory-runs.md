@@ -39,6 +39,7 @@ Notes:
 
 - Sample ratio: prompt 92, skill v1 99, skill v2 103 against an equal split; chi-square = 0.63, p = 0.7288 (OK).
 - 28 further trials ended in a model-provider error before the agent finished (prompt 15, skill v1 6, skill v2 7) and were re-run as declared in `EXPERIMENT.md`; their records are in the same file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: prompt 83/107 (77.6%), skill v1 93/105 (88.6%), skill v2 100/110 (90.9%).
+- Cost: median tokens per trial against the prompt arm: skill v1 47% fewer, skill v2 27% fewer. Guardrail `over_budget` fired in: prompt 0, skill v1 0, skill v2 0 trials.
 - Flagsmith's result (snapshot `data/flagsmith_three_arm_deepseek_results.json`): control 83 of 107 exposures (77.6%), skill_v1 93 of 105 (88.6%), skill_v2 100 of 110 (90.9%); winning variation skill_v2, 99% chance to be best. Flagsmith's pass counts are the same as our log. Its exposure counts include the provider-error trials, which fell more on the prompt arm, so its gap is larger than the completed-trial gap above.
 
 ## Three arms on MiniMax M2.7 (Run J)
@@ -80,6 +81,7 @@ Notes:
 
 - Sample ratio: prompt 110, skill v1 119, skill v2 101 against an equal split; chi-square = 1.47, p = 0.4789 (OK).
 - 13 further trials ended in a model-provider error before the agent finished (prompt 4, skill v1 5, skill v2 4) and were re-run as declared in `EXPERIMENT.md`; their records are in the same file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: prompt 5/114 (4.4%), skill v1 27/124 (21.8%), skill v2 31/105 (29.5%).
+- Cost: median tokens per trial against the prompt arm: no skill arm used fewer. Guardrail `over_budget` fired in: prompt 4, skill v1 4, skill v2 2 trials.
 - Flagsmith's result (snapshot `data/flagsmith_three_arm_minimax_results.json`): control 5 of 114 exposures (4.4%), skill_v1 27 of 124 (21.8%), skill_v2 31 of 105 (29.5%); winning variation skill_v2, 97% chance to be best. Flagsmith's pass counts are the same as our log.
 - Why the prompt arm fails on this model: [minimax-m27-failures.md](minimax-m27-failures.md).
 
@@ -115,6 +117,7 @@ First failed check of each failed trial:
 Notes:
 
 - Sample ratio: prompt 29, skill v2 11 against an equal split; chi-square = 8.10, p = 0.0044 (a mismatch; read this run with extra care).
+- Cost: median tokens per trial against the prompt arm: skill v2 22% fewer. Guardrail `over_budget` fired in: prompt 0, skill v2 0 trials.
 - Flagsmith's result (snapshot `data/flagsmith_deepseek_skill_v2_results.json`): control 26 of 29, skill 10 of 11, the same as our log.
 
 ## Confirmation run on MiniMax M2.7 (Run K)
@@ -156,5 +159,6 @@ Notes:
 
 - Sample ratio: prompt 66, skill v1 91, skill v2 83 against an equal split; chi-square = 4.08, p = 0.1304 (OK).
 - 90 further trials ended in a model-provider error before the agent finished (prompt 31, skill v1 29, skill v2 30) and, as declared for this run, were not re-run; their records are in the same file with `runner_error: true`. Flagsmith counted them as exposures without a conversion. With them counted as not passed: prompt 4/97 (4.1%), skill v1 20/120 (16.7%), skill v2 29/113 (25.7%).
+- Cost: median tokens per trial against the prompt arm: no skill arm used fewer. Guardrail `over_budget` fired in: prompt 2, skill v1 3, skill v2 4 trials.
 - Flagsmith's counts (snapshot `data/flagsmith_three_arm_minimax_confirmation_results.json`): control 4 of 97 exposures (4.1%), skill_v1 20 of 120 (16.7%), skill_v2 29 of 113 (25.7%). Flagsmith's pass counts are the same as our log.
 - Confirmed by the test declared before the run: each skill arm has a higher pass rate than the prompt arm, and the 95% credible interval of each difference excludes zero.
