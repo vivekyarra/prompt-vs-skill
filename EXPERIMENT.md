@@ -221,6 +221,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Run B finished) | this commit | Appended "Record: Run B finished" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (replacement trials) | this commit | Appended "Amendment: replacement trials for provider errors in the three-arm runs" at the end of this file, after the declared trials and before any replacement trial. No existing line was edited. | amendment |
 | 2026-11-29 (Run K declared) | this commit | Appended "Amendment: Run K, a confirmation run of Run J on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Runs C to J finished) | this commit | Appended "Record: Runs C to J finished, with replacement trials" at the end of this file. No existing line was edited. | record |
 
 ### Comparison with the frozen commit
 
@@ -386,4 +387,13 @@ Appended before any trial of Run K. Exploratory, analysed on its own, never pool
 - **Size:** N = 330 records in five blocks of 66. It stops at 11:45 UTC on 2026-11-29 or when a token grant runs out, and is then reported with the number it reached. Trials that end in a provider error are not replaced; they are counted in a note, as in Run J.
 - **Records:** `data/three_arm_minimax_confirmation.jsonl`.
 - **What would count as confirmed:** in Run K alone, each skill arm has a higher pass rate than the prompt arm with a 95% credible interval on the difference that excludes zero. Anything else is reported as not confirmed.
+
+## Record: Runs C to J finished, with replacement trials (2026-11-29)
+
+- **Runs C to I (DeepSeek V4 Flash, Flagsmith experiment 2104):** all 294 declared trials ran; 28 ended in a provider error and all 28 replacement trials completed. `data/three_arm_deepseek.jsonl` holds 322 records, 294 of them completed trials. Completed trials: prompt 83 of 92, skill v1 93 of 99, skill v2 100 of 103. Flagsmith snapshot `data/flagsmith_three_arm_deepseek_results.json` (ops run 46252924723, as of 2026-11-29T10:34:02Z): control n = 107, sum = 83; skill_v1 n = 105, sum = 93; skill_v2 n = 110, sum = 100; chance to win skill_v2 0.992, skill_v1 0.976. The pass counts agree with our log; the exposure counts are the completed trials plus the provider-error trials. The experiment was completed with rollout decision control (ops run 46253136599), as declared for an exploratory run with no verdict.
+- **Run J (MiniMax M2.7, Flagsmith experiment 2165):** all 330 declared trials ran; 12 ended in a provider error; of the 12 replacements one ended in a provider error and was replaced once more. `data/three_arm_minimax.jsonl` holds 343 records, 330 of them completed trials. Completed trials: prompt 5 of 110, skill v1 27 of 119, skill v2 31 of 101. Flagsmith snapshot `data/flagsmith_three_arm_minimax_results.json` (ops run 46253837368, as of 2026-11-29T10:48:25Z): control n = 114, sum = 5; skill_v1 n = 124, sum = 27; skill_v2 n = 105, sum = 31; chance to win skill_v2 0.967, skill_v1 0.955. The pass counts agree with our log. The experiment was completed with rollout decision control (ops run 46254438764). Run J finished before its first time limit; the later limit was not needed.
+- **Replacement runs:** `trials` runs 46249669147 and 46249677505 (DeepSeek), 46249686051, 46249694444, 46249702419 and 46252912589 (MiniMax M2.7).
+- **A pilot that is not part of any run:** 4 trials each on GLM 5.3 Flash (run 46235000504) and MiniMax M2.7 (run 46235008406) with local assignment. GLM was not taken further because trials took 18 to 30 minutes.
+- **Failure analysis for Run J:** `docs/minimax-m27-failures.md`, written after the results and exploratory.
+- All of this is exploratory and is never pooled with the primary result or the replication. Report: `docs/exploratory-runs.md`.
 

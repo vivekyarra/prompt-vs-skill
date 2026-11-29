@@ -29,6 +29,10 @@ RUNS = [
         "title": "Three arms on DeepSeek V4 Flash (Runs C to I)",
         "what": "Prompt, skill v1 and skill v2, one third each, assigned by Flagsmith flag "
                 "`onboarding_method_three_arm` (experiment 2104, Development environment).",
+        "notes": ["Flagsmith's result (snapshot `data/flagsmith_three_arm_deepseek_results.json`): control 83 of 107 exposures (77.6%), "
+                  "skill_v1 93 of 105 (88.6%), skill_v2 100 of 110 (90.9%); winning variation skill_v2, 99% chance to be best. "
+                  "Flagsmith's pass counts are the same as our log. Its exposure counts include the provider-error trials, which fell "
+                  "more on the prompt arm, so its gap is larger than the completed-trial gap above."],
     },
     {
         "file": "data/three_arm_minimax.jsonl",
@@ -36,17 +40,23 @@ RUNS = [
         "what": "Prompt, skill v1 and skill v2, one third each, assigned by Flagsmith flag "
                 "`onboarding_method_three_arm_minimax` (experiment 2165, Development environment). "
                 "MiniMax M2.7 is in the same model family as the primary model (MiniMax M3.1 Flash) but is a different model.",
+        "notes": ["Flagsmith's result (snapshot `data/flagsmith_three_arm_minimax_results.json`): control 5 of 114 exposures (4.4%), "
+                  "skill_v1 27 of 124 (21.8%), skill_v2 31 of 105 (29.5%); winning variation skill_v2, 97% chance to be best. "
+                  "Flagsmith's pass counts are the same as our log.",
+                  "Why the prompt arm fails on this model: [minimax-m27-failures.md](minimax-m27-failures.md)."],
     },
     {
         "file": "data/deepseek_skill_v2.jsonl",
         "title": "Prompt against skill v2 on DeepSeek V4 Flash (Run B)",
         "what": "Two arms assigned by Flagsmith flag `onboarding_method` (experiment 2088, Development environment); "
                 "the skill arm installed skill v2.",
+        "notes": ["Flagsmith's result (snapshot `data/flagsmith_deepseek_skill_v2_results.json`): control 26 of 29, skill 10 of 11, the same as our log."],
     },
     {
-        "file": "data/three_arm_glm.jsonl",
-        "title": "Three arms on GLM 5.3 Flash (Run K)",
-        "what": "Prompt, skill v1 and skill v2, one third each, assigned by Flagsmith.",
+        "file": "data/three_arm_minimax_confirmation.jsonl",
+        "title": "Confirmation run on MiniMax M2.7 (Run K)",
+        "what": "A repeat of Run J as a separate Flagsmith experiment, declared after the Run J result was known: flag "
+                "`onboarding_method_three_arm_minimax_2` (experiment 2736, Development environment).",
     },
 ]
 
@@ -105,7 +115,7 @@ def section(run: dict, seed: int) -> list[str]:
     for b, a in pairs:
         d = beta_binomial_diff(*counts[a], *counts[b], seed=seed)
         out.append(f"| {ARM_LABEL[b]} minus {ARM_LABEL[a]} | {d['mean_diff']:+.3f} | [{d['ci_low']:+.3f}, {d['ci_high']:+.3f}] | "
-                   f"{pct(d['p_b_better'])} |")
+                   f"{'>99.9%' if d['p_b_better'] > 0.999 else pct(d['p_b_better'])} |")
     out += ["", "| Stack | " + " | ".join(ARM_LABEL[a] for a in arms) + " |", "|---|" + "---|" * len(arms)]
     for st in STACKS:
         cells = []
