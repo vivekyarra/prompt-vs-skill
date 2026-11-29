@@ -217,6 +217,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (Run A not run; Run D declared) | this commit | Appended "Record: Run A was not run" and "Amendment: Run D, a second block of the three-arm run" at the end of this file, before any Run D trial. No existing line was edited. | record and amendment |
 | 2026-11-29 (Runs E to I declared) | this commit | Appended "Amendment: Runs E to I, five further blocks of the three-arm run" at the end of this file, before any trial of those runs. No existing line was edited. | amendment |
 | 2026-11-29 (Run J declared) | this commit | Appended "Amendment: Run J, a three-arm run on MiniMax M2.7" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
+| 2026-11-29 (Run J time limit) | this commit | Appended "Amendment: Run J time limit moved to 13:00 UTC" at the end of this file, while Run J was running and before any of its records was read. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -349,4 +350,8 @@ Appended before any trial of Run J. Exploratory, never pooled with any other run
 - **Comparisons reported:** each skill arm against the prompt arm, and skill v2 against skill v1, with intervals. No verdict.
 
 What was known when this was decided: a pilot of 4 trials with local assignment on this model (trials run 46235008406), of which three records had been read: one skill-arm trial passed and two prompt-arm trials failed, each in about two minutes with no runner error. Pilot records are not part of Run J.
+
+## Amendment: Run J time limit moved to 13:00 UTC (2026-11-29)
+
+Appended while Run J was running. The stop time of Run J moves from 10:30 UTC to 13:00 UTC on 2026-11-29, so that all 330 declared trials can finish; the size and everything else stay as declared. The reason is throughput: GitHub ran fewer jobs in parallel than expected. No Run J record had been read when this was decided; only job counts (finished, queued, failed) were known. Runs B to I have no time limit and are not changed.
 
