@@ -9,6 +9,14 @@ on:
         default: "development"
         type: choice
         options: [development, production]
+      key_secret:
+        description: "Optional: name of another secret holding the model API key (default: the environment's NEBIUS_API_KEY)"
+        required: false
+        default: ""
+      base_url:
+        description: "Optional: model API base URL (default: the environment's NEBIUS_BASE_URL)"
+        required: false
+        default: ""
 jobs:
   preflight:
     runs-on: ubuntu-latest
@@ -19,8 +27,8 @@ jobs:
       FS_SANDBOX_SERVER_KEY: ${{ secrets.FS_SANDBOX_SERVER_KEY }}
       FS_SANDBOX_ADMIN_KEY: ${{ secrets.FS_SANDBOX_ADMIN_KEY }}
       FS_SANDBOX_PROJECT_ID: ${{ vars.FS_SANDBOX_PROJECT_ID || secrets.FS_SANDBOX_PROJECT_ID }}
-      NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY || secrets.ANTHROPIC_API_KEY }}
-      NEBIUS_BASE_URL: ${{ vars.NEBIUS_BASE_URL }}
+      NEBIUS_API_KEY: ${{ (inputs.key_secret != '' && secrets[inputs.key_secret]) || secrets.NEBIUS_API_KEY || secrets.ANTHROPIC_API_KEY }}
+      NEBIUS_BASE_URL: ${{ inputs.base_url || vars.NEBIUS_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
