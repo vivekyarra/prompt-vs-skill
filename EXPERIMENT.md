@@ -213,6 +213,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-28 (follow-up amendment) | this commit | Appended the section "Amendment: the skill v2 follow-up runs after the stop line" at the end of this file, before any follow-up trial. No existing line was edited. | amendment |
 | 2026-11-28 (follow-up stopped) | this commit | Appended the section "Record: skill v2 follow-up stopped at 10 records" at the end of this file. No existing line was edited. | record |
 | 2026-11-29 (second follow-up run and second-model run) | this commit | Appended the section "Amendment: skill v2 follow-up, second run, and an exploratory second-model run" at the end of this file, before any trial of either run. No existing line was edited. | amendment |
+| 2026-11-29 (three-arm run) | this commit | Appended the section "Amendment: Run C, an exploratory three-arm run on DeepSeek" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -305,4 +306,16 @@ Appended before any trial of either run. Both are exploratory, are never pooled 
 - Records go to `data/deepseek_skill_v2.jsonl`. With about 20 trials per arm this run can only show a large difference; it is reported with intervals and no verdict.
 
 **Both runs.** After the last trial of each run, a Flagsmith snapshot is taken, the experiment is completed and the flag in that environment is returned to `prompt`.
+
+## Amendment: Run C, an exploratory three-arm run on DeepSeek (2026-11-29)
+
+Appended before any trial of Run C. Exploratory, never pooled with any other run, and it cannot change the pre-registered result.
+
+- **Question:** on a second model, how do skill v1 and skill v2 each compare with the official prompt?
+- **Arms:** official prompt (control), skill v1 (tree `eb5aa00e5679`, the skill measured in the primary) and skill v2 (tree `274b7bef8135`). Equal thirds.
+- **Model and agent:** `deepseek-ai/DeepSeek-V4-Flash-0731` served by Dahl, OpenCode 1.19.6. Same brief, apps, limits and grader tree (`814c52706be0`) as Runs A and B.
+- **Flagsmith:** its own flag `onboarding_method_three_arm` (multivariate: control `prompt`, variations `skill_v1` and `skill_v2`) and its own experiment 'Handoff three arm DeepSeek', in the Development environment so that it runs beside Runs A and B. `onboarding_method` is not touched.
+- **Code:** three-arm support is on the branch `feat/three-arm` (pull request 37); trials are dispatched from that branch, and `repo_sha` in each record names the commit. Two-arm behaviour is unchanged.
+- **Size:** N = 42 records in total (about 14 per arm), stage `threearm`, runner errors included. The size is set by the token grant available (about 2 million tokens per trial). If the grant runs out first, the run stops and is reported with the number it reached.
+- **Reporting:** counts and intervals per arm, prompt against each skill arm, and skill v1 against skill v2 from our own log. With about 14 trials per arm this run can only show a large difference; no verdict is drawn. Records go to `data/three_arm_deepseek.jsonl`.
 
