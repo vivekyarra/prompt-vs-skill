@@ -212,6 +212,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-28 (submission tidy-up) | this commit | Appended this row only. The grader change history this file cites as `docs/grader.md` now lives, unchanged, in `docs/grader-design-notes.md`; `docs/grader.md` is a shorter user guide. Process notes (`docs/followup-runbook.md`, `docs/BLOCKERS.md`) are kept on the [`archive/full-record`](https://github.com/vivekyarra/prompt-vs-skill/tree/archive/full-record/docs) branch. No hypothesis, metric, rule or result changed. | documentation move |
 | 2026-11-28 (follow-up amendment) | this commit | Appended the section "Amendment: the skill v2 follow-up runs after the stop line" at the end of this file, before any follow-up trial. No existing line was edited. | amendment |
 | 2026-11-28 (follow-up stopped) | this commit | Appended the section "Record: skill v2 follow-up stopped at 10 records" at the end of this file. No existing line was edited. | record |
+| 2026-11-29 (second follow-up run and second-model run) | this commit | Appended the section "Amendment: skill v2 follow-up, second run, and an exploratory second-model run" at the end of this file, before any trial of either run. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -284,4 +285,24 @@ Appended after the run; the declaration and the amendment above are unchanged. E
 - **Closed out:** experiment 1794 was completed on 2026-11-28T21:30:41Z with rollout decision `control` (ops run 46191926143); 5 fresh identities all returned `prompt`. This restores the pre-registered primary decision on the flag and is not a verdict on the follow-up.
 - **Also run, in Development only, with local assignment and no Flagsmith exposure:** a 4-trial pilot of `deepseek-ai/DeepSeek-V4.1-Flash-1017` (`trials` run 46190282074), to see whether a second model can do the task under the same agent. 4 of 4 passed (skill v1 arm 3, prompt arm 1). It is a feasibility check, not an experiment, and is not in `data/`.
 - **Status:** skill v2 remains not measured. The primary result and the replication are unaffected.
+
+## Amendment: skill v2 follow-up, second run, and an exploratory second-model run (2026-11-29)
+
+Appended before any trial of either run. Both are exploratory, are never pooled with the primary, the replication or each other, and cannot change the pre-registered result.
+
+**Why a second run.** The follow-up declared above stopped at 10 of 110 records when the model provider's budget ran out (see "Record: skill v2 follow-up stopped at 10 records"). Experiment 1794 is completed and cannot be resumed. Those 10 records stay in `data/followup.jsonl` and are not reused.
+
+**Run A: skill v2 follow-up, second run (Production).**
+- Same question, arms, agent, limits, brief, apps, skill tree (`274b7bef8135`) and grader tree (`814c52706be0`) as the follow-up declaration and its amendment.
+- Model: MiniMax-M3.1-Flash, the model of the primary and the replication. It is served by a different provider this time (NVIDIA API, model id `minimaxai/minimax-m3.1-flash`) because the original provider account has no balance. The provider change is the only difference from the declared follow-up.
+- A new Flagsmith experiment on `onboarding_method`, named 'Handoff: Skill v2 run 2', 50/50, stage `followup`. N = 110 records in total, runner errors included, no top-up batches, no early stop on a result.
+- Records go to `data/followup_run2.jsonl`. Decision rule N/A; the two pass rates, their intervals and the failure causes are reported.
+
+**Run B: second model, DeepSeek (Development environment).**
+- Question: does the official prompt versus skill v2 comparison look the same on a second model? Arms: official prompt (control) and skill v2 (tree `274b7bef8135`). Same agent (OpenCode 1.19.6), brief, apps, limits and grader tree (`814c52706be0`).
+- Model: `deepseek-ai/DeepSeek-V4-Flash-0731`, served by Dahl. A 4-trial pilot with local assignment (`trials` run 46230163506, not counted) showed about 2 million tokens per trial; the available token grant covers about 45 trials.
+- It runs in the **Development** environment of the same Flagsmith project so that it can run at the same time as Run A: its own experiment on that environment's `onboarding_method`, named 'Handoff DeepSeek skill v2', 50/50. N = 40 records in total, runner errors included. If the token grant runs out first, the run stops and is reported with the number it reached.
+- Records go to `data/deepseek_skill_v2.jsonl`. With about 20 trials per arm this run can only show a large difference; it is reported with intervals and no verdict.
+
+**Both runs.** After the last trial of each run, a Flagsmith snapshot is taken, the experiment is completed and the flag in that environment is returned to `prompt`.
 
