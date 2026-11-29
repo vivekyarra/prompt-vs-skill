@@ -32,6 +32,8 @@ The clearest single number: SDK initialised with events enabled (`enableEvents: 
 `enable_events=True`) in 19 of 69 app-editing prompt trials, 74 of 86 for skill v1, 73 of 73 for
 skill v2. All 4 prompt-arm passes are among those 19.
 
+Checked again after the replacement trials finished: 0 of 110 completed prompt-arm trials have a tool call that contains `docs.flagsmith.com`.
+
 ## Table of causes
 
 One primary cause per failed trial. Rules (applied in this order by script):

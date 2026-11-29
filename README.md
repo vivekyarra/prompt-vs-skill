@@ -52,6 +52,8 @@ Handoff answers that with a real experiment: **440 real agent runs, two Flagsmit
 
 Flagsmith's setup prompt has no SDK code. It tells the agent to read the docs for it. In the pre-registered experiment on MiniMax M3.1 Flash, that worked and the prompt won. On MiniMax M2.7 it did not work: no prompt-arm trial opened the docs page, the agent wrote the SDK calls from memory, and the prompt passed 5/110 trials. A skill that carries the key lines inline passed 31/101 on the same model, and also leads on DeepSeek V4 Flash (100/103 against 83/92). In both of those experiments Flagsmith names `skill_v2` the winning variation.
 
+**Improving the docs only helps agents that open them.** On MiniMax M2.7, 0 of 110 prompt-arm trials opened the docs page. That is why we recommend putting the SDK lines in the prompt or shipping a skill.
+
 **Recommendation for Flagsmith: ship a skill next to the prompt, or put the SDK lines in the prompt.** The evidence and four small proposed changes are in [docs/minimax-m27-failures.md](docs/minimax-m27-failures.md).
 
 ## Results
