@@ -71,6 +71,10 @@ on:
         description: "Optional: experiment flag name (default: onboarding_method)"
         required: false
         default: ""
+      agent:
+        description: "Optional: agent backend, opencode or claude (default: the HANDOFF_AGENT variable, else opencode)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -132,11 +136,12 @@ jobs:
       FS_SANDBOX_SERVER_KEY: ${{ secrets.FS_SANDBOX_SERVER_KEY }}
       FS_SANDBOX_ADMIN_KEY: ${{ secrets.FS_SANDBOX_ADMIN_KEY }}
       FS_SANDBOX_PROJECT_ID: ${{ vars.FS_SANDBOX_PROJECT_ID || secrets.FS_SANDBOX_PROJECT_ID }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ inputs.agent != 'claude' && secrets.ANTHROPIC_API_KEY || '' }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.agent == 'claude' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
       HANDOFF_MAX_TURNS: ${{ inputs.max_turns || vars.HANDOFF_MAX_TURNS || secrets.HANDOFF_MAX_TURNS }}
       HANDOFF_MAX_TOKENS: ${{ inputs.max_tokens || vars.HANDOFF_MAX_TOKENS || secrets.HANDOFF_MAX_TOKENS }}
       HANDOFF_MODEL: ${{ inputs.model || vars.HANDOFF_MODEL || secrets.HANDOFF_MODEL }}
-      HANDOFF_AGENT: ${{ vars.HANDOFF_AGENT || 'opencode' }}
+      HANDOFF_AGENT: ${{ inputs.agent || vars.HANDOFF_AGENT || 'opencode' }}
       # The Nebius key may be stored under the secret name ANTHROPIC_API_KEY.
       NEBIUS_API_KEY: ${{ (inputs.key_secret != '' && secrets[inputs.key_secret]) || secrets.NEBIUS_API_KEY || secrets.ANTHROPIC_API_KEY }}
       NEBIUS_BASE_URL: ${{ inputs.base_url || vars.NEBIUS_BASE_URL }}
