@@ -13,7 +13,7 @@
 [![Toggle Wars](https://img.shields.io/badge/Toggle%20Wars-Track%2001%20·%20Test%20Something%20Real-f5a623)](https://www.wemakedevs.org/hackathons/flagsmith)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img src="assets/results.svg" alt="Pass rate per handoff in the primary experiment: official prompt 108 of 108, Agent Skill 96 of 112, with credible intervals" width="760">
+<img src="assets/models.svg" alt="Pass rate per handoff on three models: on MiniMax M3.1 Flash the prompt wins 108/108 against 96/112; on DeepSeek V4 Flash skill v2 leads 100/103 against 83/92; on MiniMax M2.7 skill v2 passes 31/101 and the prompt 5/110" width="820">
 
 </div>
 
@@ -84,6 +84,8 @@ We pre-registered that the Agent Skill would win. **In the pre-registered run, F
 |---|---|---|---|
 | **Primary** · 220 trials · experiment 728 | **108 of 108** (100%) | 96 of 112 (85.7%) | Control wins · >99% chance to be best · lift -14.3%, interval [-0.208, -0.078] |
 | **Replication** · 220 trials · experiment 1142 | **106 of 108** (98.1%) | 105 of 112 (93.8%) | Same direction, smaller gap · lift -4.5%, interval [-0.097, +0.007] · inconclusive on its own |
+
+<p align="center"><img src="assets/results.svg" alt="Pass rate per handoff in the primary experiment: official prompt 108 of 108, Agent Skill 96 of 112, with credible intervals" width="700"></p>
 
 <p align="center">
 <img src="assets/flagsmith-results-728.png" alt="Flagsmith results page for experiment 728: Control is the winner, more than 99% chance to be best" width="49%">
