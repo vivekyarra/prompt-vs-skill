@@ -215,6 +215,7 @@ The freeze commit is [`c74e237`](https://github.com/vivekyarra/prompt-vs-skill/c
 | 2026-11-29 (second follow-up run and second-model run) | this commit | Appended the section "Amendment: skill v2 follow-up, second run, and an exploratory second-model run" at the end of this file, before any trial of either run. No existing line was edited. | amendment |
 | 2026-11-29 (three-arm run) | this commit | Appended the section "Amendment: Run C, an exploratory three-arm run on DeepSeek" at the end of this file, before any trial of that run. No existing line was edited. | amendment |
 | 2026-11-29 (Run A not run; Run D declared) | this commit | Appended "Record: Run A was not run" and "Amendment: Run D, a second block of the three-arm run" at the end of this file, before any Run D trial. No existing line was edited. | record and amendment |
+| 2026-11-29 (Runs E to I declared) | this commit | Appended "Amendment: Runs E to I, five further blocks of the three-arm run" at the end of this file, before any trial of those runs. No existing line was edited. | amendment |
 
 ### Comparison with the frozen commit
 
@@ -327,4 +328,10 @@ Appended. Before any Run A trial, a 4-trial pilot with local assignment (`trials
 ## Amendment: Run D, a second block of the three-arm run (2026-11-29)
 
 Appended before any trial of Run D. Same design as Run C in every respect (arms, model `deepseek-ai/DeepSeek-V4-Flash-0731` through Dahl, agent, brief, apps, limits, grader tree, flag `onboarding_method_three_arm`, experiment 'Handoff three arm DeepSeek', code branch), with a separate token grant. N = 42 further records, stage `threearm`, runner errors included; it stops early only if its token grant runs out. It was decided before any Run C result was read. Run C and Run D share one Flagsmith experiment, so Flagsmith reports them together; our own log reports each block (by `trials` run id) and both together. Exploratory, no verdict.
+
+## Amendment: Runs E to I, five further blocks of the three-arm run (2026-11-29)
+
+Appended before any trial of Runs E to I. Same design as Runs C and D in every respect (arms, model, agent, brief, apps, limits, grader tree, flag, Flagsmith experiment 2104, code branch); each block has its own token grant and N = 42 records, so the three-arm run has a target of 294 records in total, about 98 per arm. A block stops early only if its token grant runs out, and is then reported with the number it reached.
+
+What was known when this was decided: the first three Run C records (all in the `skill_v1` arm, all passed) and Flagsmith's exposure counts for 8 identities (control 3, skill_v1 4, skill_v2 1). No comparison between arms was available. The reason for the larger size is that more token grants became available, not any result. Exploratory, never pooled with the primary or the replication, no verdict.
 
