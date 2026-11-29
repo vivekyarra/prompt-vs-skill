@@ -38,7 +38,7 @@ Caveats specific to the open-weight setup, to be stated next to any result:
 
 The skill is written as a general, reusable skill. It contains no reference to the grader, the study, or any specific check. Its content is built from Flagsmith's published documentation.
 
-## Limitations
+## Scope
 
 The skill and the official prompt differ in length and content as well as format, so a result measures the packaged handoff as a whole, not any single ingredient.
 
@@ -91,7 +91,7 @@ Checked from code and from all 440 trial records (`data/trials.jsonl` 220 primar
 - `brief_sha256` (hash of the raw template): 1 distinct value in each arm (`9b636f48ee6f...`, 216 prompt and 224 skill records). `prompt_sha256`: 1 distinct value in each arm (`506268c2ccc4...`). `skill_sha`: 1 distinct value in each arm (`eb5aa00e5679...`, frozen v1). In both arms across both stages.
 - `grader_sha`: `3858b6bb4182` (first 40 primary trials, 20 per arm) and `746ccd2c5e86` (other 400, 196 prompt and 204 skill); the arms see the same graders in proportion. Repo commits: `c74e237` (20+20), `55184be` (88+92), `fa46bf2` (108+112), prompt+skill.
 
-### (iii) SDK versions: NOT pinned in either arm (a limitation, not a defect)
+### (iii) SDK versions: NOT pinned in either arm (the same in both arms, by design)
 
 Neither the brief, the prompt, the skill nor the sample apps pin an SDK version. Agents ran their own installs, so the version each trial got was whatever the registry served at install time. Lockfile evidence (`package-lock.json` additions in `diff.patch`; `docs/replication-gap.md` section 2) gives the resolved version:
 

@@ -33,9 +33,29 @@ Every devtool now has to brief AI coding agents, and each one picks a format on 
 - Flagsmith hands the agent a **[setup prompt](https://docs.flagsmith.com/experimentation/set-up-with-a-coding-agent)**. LaunchDarkly and Statsig publish **Agent Skills** ([LaunchDarkly](https://launchdarkly.com/docs/home/agentcontrol/agent-skills), [Statsig](https://docs.statsig.com/en/integrations/agent-skills)).
 - Nobody had measured which format gets an agent to a working integration more often.
 
-Handoff answers that with a real experiment: **440 real agent runs, two Flagsmith experiments, one flag.**
+Handoff answers that with real Flagsmith experiments: **440 real agent runs in the pre-registered experiment and its replication, then four more Flagsmith experiments on other models.** Every trial is assigned by a Flagsmith flag and every result is computed by Flagsmith.
 
-## What Handoff does
+## Built on Flagsmith (without Flagsmith, Handoff cannot work)
+
+**Flagsmith assigns every trial, records every exposure, receives every conversion event, computes every result and ships the winner.** Handoff adds only the agents and the grader.
+
+| Flagsmith feature | What Handoff does with it |
+|---|---|
+| **Multivariate flag with a keyed variation** | `onboarding_method`: control `prompt`, variation `skill`, 50/50 |
+| **Experiment-flag read** | The runner reads the flag with the trial ID before the agent starts, which records the exposure |
+| **`trackEvent` conversions** | `integration_verified` and `over_budget` per trial, under the same identity |
+| **Two metrics** | `integration_verified` is the primary metric, `over_budget` is the guardrail |
+| **Traits** | Each trial carries its `stack` (react, node, python) for the per-stack breakdown |
+| **Experiment results and inference** | Lift, credible interval and chance to be best come from Flagsmith's Bayesian engine |
+| **Three-variant flags** | `onboarding_method_three_arm` and two more flags split trials between the prompt, skill v1 and skill v2, one third each |
+| **Six experiments, three models** | Each run is its own Flagsmith experiment with its own exposures, conversions and results page |
+| **A second experiment on the same flag** | The replication runs as its own experiment, with its own exposures and conversions |
+| **Completing an experiment and rolling out** | Experiment 1142 was completed with the rollout decision `control`, and fresh identities now receive the prompt |
+| **CLI, API and SDKs** | Setup, results snapshots, rollover and rollout run through the Flagsmith API; the skill drives the whole job through the `flagsmith` CLI |
+
+Without Flagsmith, Handoff has no neutral way to assign a trial, no exposure record, no statistics it did not write itself, and no way to ship the winner. Flagsmith is the experiment engine and the judge. Details: [docs/how-handoff-uses-flagsmith.md](docs/how-handoff-uses-flagsmith.md).
+
+## What Handoff does (not possible without Flagsmith)
 
 | | |
 |---|---|
@@ -143,22 +163,6 @@ flowchart LR
 4. **Grade.** The grader checks C1 to C6 from recorded traffic: the app runs, an exposure is sent, the conversion fires on click, both use one identity, the identity is stable, and the flag value drives the UI.
 5. **Report.** The runner sends `integration_verified` and `over_budget` to Flagsmith as conversion events.
 6. **Decide and ship.** Flagsmith computes the result. The experiment is completed and the winner is rolled out through the same flag.
-
-## How Handoff uses Flagsmith
-
-| Flagsmith feature | What Handoff does with it |
-|---|---|
-| **Multivariate flag with a keyed variation** | `onboarding_method`: control `prompt`, variation `skill`, 50/50 |
-| **Experiment-flag read** | The runner reads the flag with the trial ID before the agent starts, which records the exposure |
-| **`trackEvent` conversions** | `integration_verified` and `over_budget` per trial, under the same identity |
-| **Two metrics** | `integration_verified` is the primary metric, `over_budget` is the guardrail |
-| **Traits** | Each trial carries its `stack` (react, node, python) for the per-stack breakdown |
-| **Experiment results and inference** | Lift, credible interval and chance to be best come from Flagsmith's Bayesian engine |
-| **A second experiment on the same flag** | The replication runs as its own experiment, with its own exposures and conversions |
-| **Completing an experiment and rolling out** | Experiment 1142 was completed with the rollout decision `control`, and fresh identities now receive the prompt |
-| **CLI, API and SDKs** | Setup, results snapshots, rollover and rollout run through the Flagsmith API; the skill drives the whole job through the `flagsmith` CLI |
-
-Without Flagsmith, Handoff has no neutral way to assign a trial, no exposure record, no statistics it did not write itself, and no way to ship the winner. Flagsmith is the experiment engine and the judge. Details: [docs/how-handoff-uses-flagsmith.md](docs/how-handoff-uses-flagsmith.md).
 
 ## Check your own app in 60 seconds
 
